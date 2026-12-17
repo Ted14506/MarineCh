@@ -1,1626 +1,1158 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>士官長正規班入學測驗題庫（國文 1-200題）線上刷題系統</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
-          },
-          colors: {
-            lit: {
-              50: '#fdf8f6',
-              100: '#f2e8e5',
-              200: '#eaddd7',
-              300: '#e0cec7',
-              400: '#d2bab0',
-              500: '#bfa094',
-              600: '#8c3b2b',
-              700: '#722f22',
-              800: '#582218',
-              900: '#3f1710',
-            }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #94a3b8;
-      border-radius: 9999px;
-    }
-    .dark ::-webkit-scrollbar-thumb {
-      background: #475569;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>士官長正規班入學測驗題庫 — 國文（全200題）線上刷題系統</title>
+<style>
+  :root {
+    --bg: #f8f5f0;
+    --card: #ffffff;
+    --card-inner: #f3efe8;
+    --header-bg: linear-gradient(135deg, #5c2d16 0%, #3b1c0e 100%);
+    --text: #1c1917;
+    --text-sub: #57534e;
+    --muted: #78716c;
+    --border: #e7e5e4;
+    --input-bg: #fafaf9;
+    --input-border: #d6d3d1;
+    --accent: #b45309;
+    --accent-hover: #92400e;
+    --accent-btn-bg: #d97706;
+    --accent-btn-text: #ffffff;
+    --accent-soft: #fef3c7;
+    --accent-border: #f59e0b;
+    --blue-num: #0284c7;
+    --red-num: #dc2626;
+    --green: #16a34a;
+    --green-bg: #f0fdf4;
+    --green-border: #86efac;
+    --green-text: #166534;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --danger-border: #fca5a5;
+    --danger-text: #991b1b;
+    --badge-new-bg: #0f766e;
+    --cta-bg: linear-gradient(135deg, #9a3412 0%, #7c2d12 100%);
+    --radius: 16px;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  }
+  html.dark {
+    --bg: #0f1623;
+    --card: #161f2e;
+    --card-inner: #111827;
+    --header-bg: linear-gradient(135deg, #431d10 0%, #2d120a 100%);
+    --text: #f3f4f6;
+    --text-sub: #cbd5e1;
+    --muted: #94a3b8;
+    --border: #253247;
+    --input-bg: #1c2431;
+    --input-border: #9a4a2a;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --accent-btn-bg: #eab308;
+    --accent-btn-text: #1c1917;
+    --accent-soft: rgba(245, 158, 11, 0.14);
+    --accent-border: #b45309;
+    --blue-num: #38bdf8;
+    --red-num: #fb7185;
+    --green: #22c55e;
+    --green-bg: rgba(20, 83, 45, 0.35);
+    --green-border: #15803d;
+    --green-text: #86efac;
+    --danger: #ef4444;
+    --danger-bg: rgba(127, 29, 29, 0.35);
+    --danger-border: #991b1b;
+    --danger-text: #fca5a5;
+    --badge-new-bg: #0d9488;
+    --cta-bg: linear-gradient(135deg, #7c3826 0%, #5e271a 100%);
+    --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    transition: background-color 0.2s, color 0.2s;
+  }
+  header {
+    background: var(--header-bg);
+    color: #fff;
+    padding: 16px 16px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .header-inner {
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  .brand-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, 0.22);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    color: #fcd34d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+  .brand-text h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    color: #fef3c7;
+  }
+  .brand-text p {
+    margin: 2px 0 0;
+    font-size: 0.8rem;
+    color: rgba(254, 243, 199, 0.78);
+  }
+  .header-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .nav-btn {
+    border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(0,0,0,0.22);
+    color: #fef3c7;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all .15s;
+  }
+  .nav-btn:hover { background: rgba(255,255,255,0.12); }
+  .nav-btn.active {
+    background: var(--accent-btn-bg);
+    color: var(--accent-btn-text);
+    border-color: var(--accent-btn-bg);
+  }
+  .nav-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: rgba(220, 38, 38, 0.9);
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+  .theme-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(0,0,0,0.22);
+    color: #fcd34d;
+    font-size: 1.05rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .15s;
+  }
+  .theme-btn:hover { background: rgba(255,255,255,0.15); }
+  main {
+    max-width: 760px;
+    margin: 18px auto 48px;
+    padding: 0 14px;
+  }
+  .hidden { display: none !important; }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    box-shadow: var(--shadow);
+  }
+  .stat-lbl {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .stat-val {
+    font-size: 1.55rem;
+    font-weight: 900;
+    line-height: 1.15;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+  .stat-val .unit {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-sub);
+  }
+  .val-amber { color: var(--accent); }
+  .val-blue { color: var(--blue-num); }
+  .val-red { color: var(--red-num); }
+  .stat-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 10px 0 8px;
+  }
+  .stat-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    width: 0%;
+    transition: width .3s ease;
+  }
+  .stat-foot {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text-sub);
+    font-size: 0.78rem;
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .link-btn:hover { color: var(--danger); }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .panel-title {
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-desc {
+    margin: 0 0 18px;
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .step-label {
+    display: block;
+    font-size: 0.94rem;
+    font-weight: 800;
+    margin: 16px 0 8px;
+    color: var(--text);
+  }
+  .count-input-wrap {
+    display: flex;
+    align-items: center;
+    background: var(--input-bg);
+    border: 1.5px solid var(--input-border);
+    border-radius: 12px;
+    padding: 4px 14px;
+    max-width: 240px;
+  }
+  .count-input-wrap input {
+    border: none;
+    background: transparent;
+    color: var(--accent);
+    font-size: 1.4rem;
+    font-weight: 900;
+    width: 100%;
+    text-align: center;
+    padding: 8px 4px;
+    outline: none;
+    font-family: inherit;
+  }
+  .count-input-wrap span {
+    font-weight: 700;
+    color: var(--text-sub);
+    margin-left: 4px;
+  }
+  .quick-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .chip-btn {
+    border: 1px solid var(--border);
+    background: var(--card-inner);
+    color: var(--text-sub);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .15s;
+  }
+  .chip-btn:hover { border-color: var(--accent); color: var(--accent); }
+  .chip-btn.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  select.styled-select {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: inherit;
+    outline: none;
+  }
+  select.styled-select:focus { border-color: var(--accent); }
+  .quick-special {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .quick-special .lbl {
+    font-size: 0.82rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .btn-pill-teal {
+    border: 1px solid rgba(20, 184, 166, 0.5);
+    background: rgba(13, 148, 136, 0.14);
+    color: #5eead4;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  html:not(.dark) .btn-pill-teal { color: #0f766e; background: #ccfbf1; }
+  .btn-pill-red {
+    border: 1px solid rgba(244, 63, 94, 0.5);
+    background: rgba(190, 18, 60, 0.16);
+    color: #fda4af;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  html:not(.dark) .btn-pill-red { color: #be123c; background: #ffe4e6; }
+  .new-tag {
+    display: inline-block;
+    background: var(--badge-new-bg);
+    color: #fff;
+    font-size: 0.65rem;
+    padding: 1px 4px;
+    border-radius: 4px;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .setting-box {
+    background: var(--card-inner);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-top: 18px;
+  }
+  .setting-box-title {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    cursor: pointer;
+  }
+  .check-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: #2563eb;
+    flex-shrink: 0;
+  }
+  .check-title {
+    font-size: 0.94rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .check-sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .info-green-box {
+    background: var(--green-bg);
+    border: 1px solid var(--green-border);
+    color: var(--green-text);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-top: 6px;
+  }
+  .btn-cta {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px 18px;
+    border: none;
+    border-radius: 14px;
+    background: var(--cta-bg);
+    color: #fef3c7;
+    font-size: 1.08rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(124, 45, 18, 0.35);
+    transition: transform .1s, filter .15s;
+  }
+  .btn-cta:hover { filter: brightness(1.08); }
+  .btn-cta:active { transform: scale(0.99); }
+  .quiz-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    background: var(--card-inner);
+    border: 1px solid var(--border);
+    color: var(--text-sub);
+  }
+  .badge-amber { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent); }
+  .badge-red { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-text); }
+  .q-text {
+    font-size: 1.12rem;
+    font-weight: 800;
+    margin: 12px 0 16px;
+    line-height: 1.6;
+  }
+  .opts {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opt-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: left;
+    padding: 13px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--card-inner);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 0.96rem;
+    font-family: inherit;
+    transition: all .12s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .opt-btn.selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-btn.correct { border-color: var(--green); background: var(--green-bg); color: var(--green-text); }
+  .opt-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger-text); }
+  .opt-key {
+    min-width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.86rem;
+    flex-shrink: 0;
+  }
+  .quiz-nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 18px;
+    gap: 10px;
+  }
+  .btn-sec {
+    padding: 10px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card-inner);
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-sec:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-pri {
+    padding: 10px 18px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent-btn-bg);
+    color: var(--accent-btn-text);
+    font-size: 0.92rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .res-banner {
+    text-align: center;
+    padding: 20px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    margin-bottom: 16px;
+  }
+  .res-score {
+    font-size: 2.8rem;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1.1;
+  }
+  .bank-item {
+    border: 1px solid var(--border);
+    background: var(--card-inner);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+  }
+  .ans-line {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--border);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--green);
+  }
+  .ans-blur { filter: blur(6px); cursor: pointer; user-select: none; }
+  .ans-blur.revealed { filter: none; }
+  .toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    align-items: center;
+  }
+  .toolbar input[type="text"] {
+    flex: 1;
+    min-width: 180px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: inherit;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th, td {
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th { color: var(--muted); font-weight: 700; }
+  footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--muted);
+    padding: 10px 16px 28px;
+  }
+</style>
 </head>
-<body class="bg-stone-100 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+<body>
 
-  <!-- 頂部固定導覽列 -->
-  <header class="sticky top-0 z-40 bg-lit-900 text-white shadow-lg border-b border-lit-700">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/50 flex items-center justify-center text-amber-300 font-bold text-lg shadow-inner">
-          文
-        </div>
-        <div>
-          <h1 class="text-base sm:text-lg font-bold tracking-wide leading-tight">士官長正規班入學測驗題庫</h1>
-          <p class="text-xs text-lit-200">類別：國文（全200題已校對版）線上刷題系統</p>
-        </div>
-      </div>
-
-      <!-- 主導覽分頁按鈕與深淺色切換 -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button onclick="switchTab('setup')" id="nav-setup" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition bg-amber-500 text-slate-950 font-bold shadow">
-          測驗設定
-        </button>
-        <button onclick="switchTab('history')" id="nav-history" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition hover:bg-lit-800 text-lit-100">
-          測驗紀錄 <span id="history-badge" class="ml-0.5 px-1.5 py-0.2 bg-lit-700 rounded-full text-xs">0</span>
-        </button>
-        <button onclick="switchTab('bank')" id="nav-bank" class="nav-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition hover:bg-lit-800 text-lit-100">
-          題庫總覽
-        </button>
-        <button onclick="toggleDarkMode()" title="切換深色/淺色模式" class="p-2 rounded-lg bg-lit-800 hover:bg-lit-700 text-amber-300 transition">
-          <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-          <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-        </button>
+<header>
+  <div class="header-inner">
+    <div class="brand-row">
+      <div class="brand-icon">文</div>
+      <div class="brand-text">
+        <h1>士官長正規班入學測驗題庫</h1>
+        <p>類別：國文（全200題已校對版）線上刷題系統</p>
       </div>
     </div>
-
-    <!-- 測驗進行中專屬進度條列 -->
-    <div id="quiz-sticky-bar" class="hidden bg-lit-800/95 backdrop-blur border-t border-lit-700 px-4 py-2">
-      <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-        <div class="flex items-center gap-3">
-          <span class="font-semibold text-amber-300">作答進度：<span id="progress-text">0 / 0</span></span>
-          <div class="w-28 sm:w-44 h-2 bg-lit-950 rounded-full overflow-hidden">
-            <div id="progress-bar" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
-          </div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="scrollToFirstUnanswered()" class="px-2.5 py-1 rounded-md bg-lit-700 hover:bg-lit-600 text-white text-xs transition">
-            跳至未作答
-          </button>
-          <button onclick="openQuestionJumpModal()" class="px-2.5 py-1 rounded-md bg-lit-700 hover:bg-lit-600 text-white text-xs transition">
-            題號總表
-          </button>
-          <button onclick="confirmAbortQuiz()" class="px-2.5 py-1 rounded-md bg-rose-600/80 hover:bg-rose-600 text-white text-xs transition">
-            放棄測驗
-          </button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- 全域訊息提示框 -->
-  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
-
-  <!-- 確認對話框 Modal -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
-      <h3 id="confirm-title" class="text-lg font-bold text-slate-900 dark:text-white mb-2">確認操作</h3>
-      <p id="confirm-desc" class="text-sm text-slate-600 dark:text-slate-300 mb-6 leading-relaxed"></p>
-      <div class="flex justify-end gap-3">
-        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-medium hover:opacity-90 transition">
-          取消
-        </button>
-        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-lit-800 text-white text-sm font-bold hover:bg-lit-700 transition">
-          確定執行
-        </button>
-      </div>
+    <div class="header-nav">
+      <button class="nav-btn active" data-view="home">測驗設定</button>
+      <button class="nav-btn" data-view="history">測驗紀錄 <span class="nav-badge" id="nav-hist-badge">0</span></button>
+      <button class="nav-btn" data-view="bank">題庫總覽</button>
+      <button class="theme-btn" id="btn-theme" title="切換明亮／深色模式">☀️</button>
     </div>
   </div>
+</header>
 
-  <!-- 題號快速跳轉 Modal -->
-  <div id="jump-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700 max-h-[85vh] flex flex-col">
-      <div class="flex items-center justify-between mb-3">
-        <h3 class="text-lg font-bold">試卷題號快速總覽</h3>
-        <button onclick="closeJumpModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500">✕</button>
+<main>
+  <!-- Home / Setup -->
+  <section id="view-home">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-lbl">題庫覆蓋率（已練 / 總數）</div>
+        <div class="stat-val val-amber"><span id="st-seen">0</span> / 200 <span class="unit" id="st-cov">(0%)</span></div>
+        <div class="stat-bar"><div class="stat-bar-fill" id="st-cov-bar"></div></div>
+        <div class="stat-foot" id="st-unseen-txt">尚有 200 題未曾出現</div>
       </div>
-      <div class="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400 mb-3">
-        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> 已作答</span>
-        <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-700 inline-block"></span> 未作答</span>
+      <div class="stat-card">
+        <div class="stat-lbl">平均每題出題次數</div>
+        <div class="stat-val val-blue"><span id="st-avg-seen">0.0</span> <span class="unit">次</span></div>
+        <div class="stat-foot" style="margin-top:14px;" id="st-total-runs">累計測驗 0 次</div>
       </div>
-      <div id="jump-grid" class="grid grid-cols-5 sm:grid-cols-8 gap-2 overflow-y-auto p-1"></div>
+      <div class="stat-card">
+        <div class="stat-lbl">歷史平均分數</div>
+        <div class="stat-val"><span id="st-avg-score">--</span> <span class="unit">分</span></div>
+        <div class="stat-foot" style="margin-top:14px;">系統自動保存於本機</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-lbl">待加強錯題數</div>
+        <div class="stat-val val-red"><span id="st-wrong-cnt">0</span> <span class="unit">題</span></div>
+        <div class="stat-foot" style="margin-top:14px;"><button class="link-btn" id="btn-reset-stats">重置練習統計</button></div>
+      </div>
     </div>
-  </div>
 
-  <!-- 主要內容區塊 -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+    <div class="panel">
+      <h2 class="panel-title">📜 建立國文線上測驗考卷</h2>
+      <p class="panel-desc">涵蓋《大學》、《中庸》、《孟子》、《論語》與《孫子兵法》（全 200 題），結合「未曾出現・低出現次數・高錯誤率」三重智慧加權抽題。</p>
 
-    <!-- ==================== 1. 測驗設定首頁 ==================== -->
-    <section id="view-setup" class="space-y-6">
-      <!-- 統計概覽卡片 -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
-          <p class="text-xs text-slate-500 dark:text-slate-400">題庫覆蓋率（已練 / 總數）</p>
-          <p id="stat-coverage-text" class="text-xl sm:text-2xl font-bold text-lit-800 dark:text-amber-400 mt-1">0 / 200 <span class="text-xs font-normal text-slate-500">(0%)</span></p>
-          <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden mt-2">
-            <div id="stat-coverage-bar" class="h-full bg-lit-700 dark:bg-amber-400 transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <p id="stat-unseen-sub" class="text-[11px] text-slate-400 mt-1">尚有 200 題未曾出現</p>
-        </div>
-        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
-          <p class="text-xs text-slate-500 dark:text-slate-400">平均每題出題次數</p>
-          <p id="stat-avg-shown" class="text-xl sm:text-2xl font-bold text-sky-600 dark:text-sky-400 mt-1">0.0 <span class="text-xs font-normal text-slate-500">次</span></p>
-          <p id="stat-total-tests-sub" class="text-[11px] text-slate-400 mt-2">累計測驗 0 次</p>
-        </div>
-        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
-          <p class="text-xs text-slate-500 dark:text-slate-400">歷史平均分數</p>
-          <p id="stat-avg-score" class="text-xl sm:text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">-- <span class="text-xs font-normal text-slate-500">分</span></p>
-          <p class="text-[11px] text-slate-400 mt-2">系統自動保存於本機</p>
-        </div>
-        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+      <label class="step-label" for="cfg-count">1. 自訂抽考題數（請直接輸入 1 ~ 200 題）：</label>
+      <div class="count-input-wrap">
+        <input type="number" id="cfg-count" min="1" max="200" value="25">
+        <span>題</span>
+      </div>
+      <div class="quick-counts">
+        <button class="chip-btn" data-count="10">10 題</button>
+        <button class="chip-btn active" data-count="25">25 題</button>
+        <button class="chip-btn" data-count="50">50 題</button>
+        <button class="chip-btn" data-count="100">100 題</button>
+      </div>
+
+      <label class="step-label" for="cfg-range">2. 測驗篇章範圍：</label>
+      <select class="styled-select" id="cfg-range">
+        <option value="all">全部題庫（第 1 題 ~ 第 200 題）</option>
+        <option value="1-37">《大學》篇章（第 1 題 ~ 第 37 題）</option>
+        <option value="38-84">《中庸》篇章（第 38 題 ~ 第 84 題）</option>
+        <option value="85-130">《孟子》篇章（第 85 題 ~ 第 130 題）</option>
+        <option value="131-178">《論語》篇章（第 131 題 ~ 第 178 題）</option>
+        <option value="179-200">《孫子兵法》篇章（第 179 題 ~ 第 200 題）</option>
+      </select>
+
+      <label class="step-label" for="cfg-mode">3. 抽題策略：</label>
+      <select class="styled-select" id="cfg-mode">
+        <option value="smart">🎯 智慧優先抽題（未練題・少出現・高錯題優先）</option>
+        <option value="unseen">🆕 僅抽未曾出現題目（優先掃除盲區）</option>
+        <option value="wrong">🔥 純錯題本複習（僅抽歷史答錯題目）</option>
+        <option value="random">🎲 完全均等隨機抽題</option>
+        <option value="seq">📖 依原始題號順序練習</option>
+      </select>
+
+      <div class="quick-special">
+        <span class="lbl">快捷專項測驗：</span>
+        <button class="btn-pill-teal" id="btn-quick-unseen"><span class="new-tag">NEW</span>立即抽考未曾出現題目</button>
+        <button class="btn-pill-red" id="btn-quick-wrong">🔥 立即純錯題本複習</button>
+      </div>
+
+      <div class="setting-box">
+        <div class="setting-box-title">智能防背誦與判題設定</div>
+        <label class="check-item">
+          <input type="checkbox" id="opt-shuffle" checked>
           <div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">待加強錯題數</p>
-            <p id="stat-wrong-pool" class="text-xl sm:text-2xl font-bold text-rose-600 dark:text-rose-400 mt-1">0 <span class="text-xs font-normal text-slate-500">題</span></p>
+            <div class="check-title">隨機調換選項 A、B、C、D 順序</div>
+            <div class="check-sub">每次出題動態打亂選項位置，避免養成記憶字母位置的習慣。</div>
           </div>
-          <button type="button" onclick="confirmResetStatsOnly()" class="mt-2 self-start text-[11px] text-slate-400 hover:text-rose-500 underline transition">
-            重置練習統計
-          </button>
-        </div>
-      </div>
-
-      <!-- 出題設定面板 -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 p-5 sm:p-7 space-y-6">
-        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
-          <h2 class="text-xl font-bold text-lit-900 dark:text-white flex items-center gap-2">
-            <span>📜</span> 建立國文線上測驗考卷
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
-            涵蓋《大學》、《中庸》、《孟子》、《論語》與《孫子兵法》（全 200 題），結合「未曾出現・低出現次數・高錯誤率」三重智慧加權抽題。
-          </p>
-        </div>
-
-        <!-- 步驟 1：客製化抽考題數輸入框 -->
-        <div class="space-y-3">
-          <label for="custom-count-input" class="block text-sm font-bold text-slate-700 dark:text-slate-200">
-            1. 自訂抽考題數（請直接輸入 1 ~ 200 題）：
-          </label>
-          <div class="flex flex-wrap items-center gap-3">
-            <div class="relative w-40">
-              <input
-                type="number"
-                id="custom-count-input"
-                min="1"
-                max="200"
-                value="25"
-                class="w-full px-4 py-2.5 text-lg font-bold text-center rounded-xl border-2 border-lit-600 bg-slate-50 dark:bg-slate-800 text-lit-900 dark:text-amber-300 focus:outline-none focus:ring-2 focus:ring-amber-400"
-                placeholder="輸入題數"
-              />
-              <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none">題</span>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button type="button" onclick="setQuestionCount(10)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-lit-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">10 題</button>
-              <button type="button" onclick="setQuestionCount(25)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-lit-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">25 題</button>
-              <button type="button" onclick="setQuestionCount(50)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-lit-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">50 題</button>
-              <button type="button" onclick="setQuestionCount(100)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-lit-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">100 題</button>
-              <button type="button" onclick="setQuestionCount(200)" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-lit-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">全部 200 題</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- 步驟 2：抽題範圍與抽考模式 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div class="space-y-2">
-            <label for="range-select" class="block text-sm font-bold text-slate-700 dark:text-slate-200">
-              2. 題庫篇章範圍：
-            </label>
-            <select id="range-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-lit-600">
-              <option value="all">全部題庫（第 1 題 ～ 第 200 題）</option>
-              <option value="daxue">《大學》篇章（第 1 題 ～ 第 37 題）</option>
-              <option value="zhongyong">《中庸》篇章（第 38 題 ～ 第 84 題）</option>
-              <option value="mengzi">《孟子》篇章（第 85 題 ～ 第 130 題）</option>
-              <option value="lunyu">《論語》篇章（第 131 題 ～ 第 178 題）</option>
-              <option value="sunzi">《孫子兵法》篇章（第 179 題 ～ 第 200 題）</option>
-            </select>
-          </div>
-
-          <div class="space-y-2">
-            <label for="mode-select" class="block text-sm font-bold text-slate-700 dark:text-slate-200">
-              3. 出題策略模式：
-            </label>
-            <select id="mode-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-lit-600">
-              <option value="smart">🎯 智慧優先抽題（未練題・少出現・高錯題優先）</option>
-              <option value="unseen_only">🆕 僅抽未曾出現題目（優先掃除盲區）</option>
-              <option value="wrong_only">🔥 純錯題本複習（僅抽歷史答錯題目）</option>
-              <option value="random">🎲 完全均等隨機抽題</option>
-              <option value="sequential">📖 依原始題號順序練習</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- 快捷專項刷題列 -->
-        <div class="flex flex-wrap items-center gap-2 pt-1">
-          <span class="text-xs font-bold text-slate-500 dark:text-slate-400">快捷專項測驗：</span>
-          <button type="button" onclick="quickStartMode('unseen_only')" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 dark:bg-sky-950/70 dark:hover:bg-sky-900 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800 text-xs font-bold transition">
-            🆕 立即抽考未曾出現題目
-          </button>
-          <button type="button" onclick="quickStartMode('wrong_only')" class="px-3 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 dark:bg-rose-950/70 dark:hover:bg-rose-900 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800 text-xs font-bold transition">
-            🔥 立即純錯題本複習
-          </button>
-        </div>
-
-        <!-- 步驟 3：防呆與防背誦進階選項 -->
-        <div class="bg-stone-50 dark:bg-slate-800/60 rounded-xl p-4 border border-slate-200 dark:border-slate-700/80 space-y-3">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">智能防背誦與判題設定</p>
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <label class="flex items-start gap-2.5 cursor-pointer">
-              <input type="checkbox" id="opt-shuffle" checked class="mt-1 w-4 h-4 rounded text-lit-700 focus:ring-lit-500" />
-              <div>
-                <span class="text-sm font-bold text-slate-800 dark:text-slate-200">隨機調換選項 A、B、C、D 順序</span>
-                <p class="text-xs text-slate-500 dark:text-slate-400">每次出題動態打亂選項位置，避免養成記憶字母位置的習慣。</p>
-              </div>
-            </label>
-            <label class="flex items-start gap-2.5 cursor-pointer">
-              <input type="checkbox" id="opt-keep-above-bottom" checked class="mt-1 w-4 h-4 rounded text-lit-700 focus:ring-lit-500" />
-              <div>
-                <span class="text-sm font-bold text-slate-800 dark:text-slate-200">智慧鎖定「以上皆是 / 以上皆非」置底</span>
-                <p class="text-xs text-slate-500 dark:text-slate-400">避免「以上皆是」出現在選項 A 造成語意不自然。</p>
-              </div>
-            </label>
-          </div>
-          <div class="text-xs text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-3 py-2 rounded-lg border border-emerald-200 dark:border-emerald-900">
-            ✔ 已啟用<strong>重複選項智能判別</strong>：若同一題中出現兩個相同文字的選項，只要選到與正解文字相符的任一選項，系統皆自動判為答對！
-          </div>
-        </div>
-
-        <!-- 開始按鈕 -->
-        <div class="pt-2">
-          <button type="button" onclick="startQuiz()" class="w-full py-3.5 px-6 rounded-2xl bg-lit-800 hover:bg-lit-700 text-white font-bold text-base sm:text-lg shadow-lg hover:shadow-xl transition transform active:scale-[0.99] flex items-center justify-center gap-2">
-            <span>🚀 產生考卷並開始測驗</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 2. 測驗作答與交卷結果畫面 ==================== -->
-    <section id="view-quiz" class="hidden space-y-6">
-      <!-- 交卷後的成績總結橫幅 -->
-      <div id="result-banner" class="hidden bg-white dark:bg-slate-900 rounded-2xl shadow-lg border-2 border-lit-700 dark:border-amber-500/70 p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="opt-keep-bottom" checked>
           <div>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-lit-100 text-lit-800 dark:bg-lit-800 dark:text-amber-300">測驗批改完成</span>
-            <h2 class="text-2xl font-bold mt-2">本次測驗成績：<span id="res-score" class="text-3xl text-lit-800 dark:text-amber-400">0</span> 分</h2>
-            <p id="res-meta" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1"></p>
+            <div class="check-title">智慧鎖定「以上皆是 / 以上皆非」置底</div>
+            <div class="check-sub">避免「以上皆是」出現在選項 A 造成語意不自然。</div>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="toggleFilterWrongOnly()" id="btn-filter-wrong" class="px-4 py-2 rounded-xl bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 border border-rose-300 dark:border-rose-800 text-sm font-bold hover:opacity-90 transition">
-              僅看本次錯題
-            </button>
-            <button onclick="retryCurrentWrong()" id="btn-retry-wrong" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-sm font-bold hover:bg-amber-400 transition">
-              重考本次錯題
-            </button>
-            <button onclick="switchTab('setup')" class="px-4 py-2 rounded-xl bg-lit-800 text-white text-sm font-bold hover:bg-lit-700 transition">
-              返回測驗設定
-            </button>
-          </div>
-        </div>
-
-        <!-- 本次錯題快速清單 -->
-        <div id="res-wrong-summary" class="hidden bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 rounded-xl p-4">
-          <p class="text-sm font-bold text-rose-800 dark:text-rose-300 mb-2">❌ 本次答錯題號一覽（點擊可快速跳至該題檢討）：</p>
-          <div id="res-wrong-tags" class="flex flex-wrap gap-2"></div>
-        </div>
-      </div>
-
-      <!-- 整卷題目垂直展開列表 -->
-      <div id="quiz-questions-container" class="space-y-4"></div>
-
-      <!-- 試卷最底部交卷按鈕 -->
-      <div id="quiz-submit-footer" class="pt-4 pb-10">
-        <button onclick="submitQuiz()" class="w-full py-4 px-6 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-lg shadow-xl transition transform active:scale-[0.99]">
-          ✅ 測驗完畢，送出考卷批改
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== 3. 測驗紀錄與錯題統計 ==================== -->
-    <section id="view-history" class="hidden space-y-6">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-slate-800 pb-4 mb-5">
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="opt-instant" checked>
           <div>
-            <h2 class="text-xl font-bold">📊 歷史測驗紀錄與錯題追蹤</h2>
-            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">自動儲存每次測驗的時間、成績與答錯題目明細，供隨時檢視與針對性複習。</p>
+            <div class="check-title">作答後即時對答案</div>
+            <div class="check-sub">取消勾選則為模擬考模式，需於最後一題交卷後統一批改。</div>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="startAllWrongReview()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs sm:text-sm font-bold transition">
-              🔥 練習所有歷史錯題
-            </button>
-            <button onclick="confirmClearHistory()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-medium transition">
-              清除全部紀錄
-            </button>
-          </div>
+        </label>
+        <div class="info-green-box">
+          ✔ <strong>已啟用重複選項智能判別：</strong>若同一題中出現兩個相同文字的選項，只要選到與正解文字相符的任一選項，系統皆自動判為答對！
         </div>
-
-        <!-- 歷史測驗列表 -->
-        <div id="history-list" class="space-y-4"></div>
       </div>
 
-      <!-- 高頻常錯題排行榜 -->
-      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
-        <h3 class="text-lg font-bold mb-1">⚠️ 個人高頻錯誤題目排行（智慧抽題優先權重來源）</h3>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">以下題目在「智慧優先抽題」模式中將疊加高錯題權重，搭配未練題與低出現次數題目優先抽出。</p>
-        <div id="frequent-wrong-list" class="space-y-2.5"></div>
-      </div>
-    </section>
+      <button class="btn-cta" id="btn-start">🚀 產生考卷並開始測驗</button>
+    </div>
+  </section>
 
-    <!-- ==================== 4. 完整題庫總覽與背誦模式 ==================== -->
-    <section id="view-bank" class="hidden space-y-4">
-      <div class="bg-white dark:bg-slate-900 rounded-2xl shadow-md border border-slate-200 dark:border-slate-800 p-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div>
-            <h2 class="text-xl font-bold">📚 國文完整題庫總覽（1–200題）</h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">已完成字詞與選項校對，支援篇章分類、關鍵字檢索與練習狀態篩選。</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <label class="flex items-center gap-2 text-xs sm:text-sm font-medium bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-xl cursor-pointer">
-              <input type="checkbox" id="bank-hide-ans" onchange="renderBankList()" class="rounded text-lit-800" />
-              <span>隱藏標準答案（背誦遮罩）</span>
-            </label>
-          </div>
+  <!-- Quiz View -->
+  <section id="view-quiz" class="hidden">
+    <div class="panel">
+      <div class="quiz-topbar">
+        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+          <strong id="q-progress">第 1 / 25 題</strong>
+          <span class="badge badge-amber" id="q-cat"></span>
         </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
-          <input type="text" id="bank-search" oninput="renderBankList()" placeholder="搜尋題號或關鍵字（如：大學之道、中庸、孫子）..." class="sm:col-span-2 px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-lit-600" />
-          <select id="bank-filter" onchange="renderBankList()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm">
-            <option value="all">顯示全部 200 題</option>
-            <option value="unseen">僅顯示未曾出現題目</option>
-            <option value="wrong">僅顯示曾答錯題目</option>
-            <option value="daxue">僅顯示《大學》(1-37)</option>
-            <option value="zhongyong">僅顯示《中庸》(38-84)</option>
-            <option value="mengzi">僅顯示《孟子》(85-130)</option>
-            <option value="lunyu">僅顯示《論語》(131-178)</option>
-            <option value="sunzi">僅顯示《孫子兵法》(179-200)</option>
-          </select>
-        </div>
-
-        <p id="bank-count-info" class="text-xs text-slate-500 dark:text-slate-400 mb-3"></p>
-        <div id="bank-list" class="space-y-3"></div>
+        <button class="btn-sec" id="btn-exit-quiz" style="padding:6px 12px; font-size:0.84rem;">結束返回</button>
       </div>
-    </section>
+      <div class="stat-bar" style="margin-bottom:12px;"><div class="stat-bar-fill" id="q-bar"></div></div>
+      <div id="q-meta" style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+      <div class="q-text" id="q-text"></div>
+      <div class="opts" id="q-opts"></div>
+      <div id="q-feedback" class="hidden" style="margin-top:12px; font-weight:800; font-size:0.95rem;"></div>
+      <div class="quiz-nav-row">
+        <button class="btn-sec" id="btn-prev">← 上一題</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-pri" id="btn-next">下一題 →</button>
+          <button class="btn-pri hidden" id="btn-submit">✅ 交卷批改</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  </main>
+  <!-- Result View -->
+  <section id="view-result" class="hidden">
+    <div class="panel">
+      <div class="res-banner">
+        <div id="res-sub" style="font-size:0.88rem; color:var(--text-sub);"></div>
+        <div class="res-score" id="res-score">0 分</div>
+        <div id="res-detail" style="margin-top:6px; font-weight:700;"></div>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-bottom:18px;">
+        <button class="btn-pri" id="btn-retry-wrong">🔁 重練本次錯題</button>
+        <button class="btn-sec" id="btn-res-home">返回測驗設定</button>
+      </div>
+      <h3 style="margin:0 0 10px;">本次錯題清單</h3>
+      <div id="res-wrong-list"></div>
+    </div>
+  </section>
 
-  <footer class="bg-stone-200/70 dark:bg-slate-900 border-t border-slate-300 dark:border-slate-800 py-4 px-4 text-center text-xs text-slate-500 dark:text-slate-400">
-    士官長正規班入學測驗題庫（國文 1–200題）線上刷題系統 ｜ 測驗紀錄自動儲存於本機瀏覽器
-  </footer>
+  <!-- History View -->
+  <section id="view-history" class="hidden">
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+        <h3 style="margin:0;">高頻錯題排行（TOP 30）</h3>
+        <button class="btn-sec" id="btn-clear-hist" style="color:var(--danger); border-color:var(--danger-border);">🗑️ 清空紀錄</button>
+      </div>
+      <div id="top-wrong-list"></div>
+    </div>
+    <div class="panel">
+      <h3 style="margin:0 0 12px;">測驗歷史紀錄</h3>
+      <div id="hist-table-wrap"></div>
+    </div>
+  </section>
+
+  <!-- Bank View -->
+  <section id="view-bank" class="hidden">
+    <div class="panel">
+      <div class="toolbar">
+        <input type="text" id="bank-search" placeholder="搜尋題目或選項關鍵字…">
+        <select class="styled-select" id="bank-cat" style="width:auto; padding:8px 10px;">
+          <option value="all">全部篇章</option>
+          <option value="《大學》">《大學》</option>
+          <option value="《中庸》">《中庸》</option>
+          <option value="《孟子》">《孟子》</option>
+          <option value="《論語》">《論語》</option>
+          <option value="《孫子兵法》">《孫子兵法》</option>
+        </select>
+        <select class="styled-select" id="bank-filter" style="width:auto; padding:8px 10px;">
+          <option value="all">全部狀態</option>
+          <option value="unseen">尚未練習</option>
+          <option value="wrong">曾答錯</option>
+        </select>
+        <label style="font-size:0.86rem; display:flex; align-items:center; gap:5px; cursor:pointer;">
+          <input type="checkbox" id="bank-hide-ans"> 隱藏答案
+        </label>
+        <span class="badge" id="bank-cnt">200 題</span>
+      </div>
+      <div id="bank-list"></div>
+    </div>
+  </section>
+</main>
+
+<footer>士官長正規班入學測驗題庫（國文 1–200題）線上刷題系統 ｜ 測驗紀錄自動儲存於本機瀏覽器</footer>
 
 <script>
-/**
- * 完整題庫資料（國文選擇題 第 1 題至第 200 題）
- */
-const QUESTION_BANK = [
-  { id: 1, q: "「己欲立而立人，己欲達而達人。」這是一種", ans: "B", opts: { A: "忠道", B: "恕道", C: "孝道", D: "義理" } },
-  { id: 2, q: "「大學之道，在『明』明德」，第一個「明」字是", ans: "A", opts: { A: "動詞", B: "名詞", C: "形容詞", D: "助詞" } },
-  { id: 3, q: "「大學之道，在明『明』德」，第二個「明」字是", ans: "C", opts: { A: "動詞", B: "名詞", C: "形容詞", D: "助詞" } },
-  { id: 4, q: "「大學之道，在明明德，在親民，在止於至善」，「至善」意思是指", ans: "B", opts: { A: "善變", B: "最善、最完美", C: "和善", D: "良善" } },
-  { id: 5, q: "「大學之道」，「大學」一詞在古代有兩種含義：一是「 」的意思；二是相對於小學而言的「大人之學」。", ans: "A", opts: { A: "博學", B: "失學", C: "學校", D: "好學" } },
-  { id: 6, q: "「知止而後有定；定而後能靜」的「知止」意思是", ans: "C", opts: { A: "知道停止", B: "停止不動", C: "知道目標所在", D: "暫時停止" } },
-  { id: 7, q: "「知止而後有定」的「定」意思是", ans: "A", opts: { A: "志向堅定", B: "平定", C: "確定", D: "停止" } },
-  { id: 8, q: "「靜而後能安」的「安」意思是", ans: "C", opts: { A: "安心", B: "平安", C: "心神安定", D: "安全" } },
-  { id: 9, q: "「安而後能慮」的「慮」意思是", ans: "D", opts: { A: "思考", B: "過濾", C: "顧慮", D: "周慮" } },
-  { id: 10, q: "「慮而後能得」的「得」意思是", ans: "B", opts: { A: "得到", B: "收穫", C: "得意", D: "知道" } },
-  { id: 11, q: "「自天子以至於庶人，壹是皆以修身為本。」「壹是」意思是", ans: "A", opts: { A: "一律", B: "一定", C: "不是", D: "根本" } },
-  { id: 12, q: "「自天子以至於庶人，壹是皆以修身為本。」「本」意思是", ans: "A", opts: { A: "根本", B: "本事", C: "書本", D: "目的" } },
-  { id: 13, q: "「其本亂而末治者否矣」，「末」意思是", ans: "C", opts: { A: "本末倒置", B: "歲末", C: "指枝末、枝節", D: "結束" } },
-  { id: 14, q: "「其所厚者薄，而其所薄者厚，未之有也」，「厚者薄」意思是", ans: "B", opts: { A: "由厚變薄", B: "該重視的不重視", C: "仁厚", D: "以薄為目的" } },
-  { id: 15, q: "「其所厚者薄，而其所薄者厚，未之有也」，「薄者厚」意思是", ans: "A", opts: { A: "不該重視的卻加以重視", B: "由薄變厚", C: "厚此薄彼", D: "以厚為目的" } },
-  { id: 16, q: "《大學》經一章乃《大學》一篇綱要之所在。主旨在闡明由個人之「明明德」做起，發揮到「親民」，以達於至善之境地。所謂的「親民」，應是指：", ans: "A", opts: { A: "齊家、治國、平天下", B: "格物、致知", C: "誠意、正心、修身", D: "正心、誠意、致知、格物" } },
-  { id: 17, q: "「君子不出家，而成教於國」。以下何者不是造成此種結果的原因？", ans: "D", opts: { A: "孝者，所以事君也", B: "弟者，所以事長也", C: "慈者，所以使眾也", D: "信者，所以交友也" } },
-  { id: 18, q: "「知止而后有定，定而后能靜，靜而后能安，安而后能慮，慮而后能得」，這是指「止於至善」的：", ans: "C", opts: { A: "原因及結果", B: "內在及表象", C: "程序及功效", D: "大綱及細則" } },
-  { id: 19, q: "「孝者，所以事君也；弟者，所以事長也；慈者，所以使眾也」，此句意謂：", ans: "B", opts: { A: "一言僨事、一人定國", B: "治國之道在於先齊其家", C: "齊家者必先修其身", D: "平天下前必先治其國" } },
-  { id: 20, q: "「視而不見，聽而不聞，食而不知其味」，這是因為：", ans: "A", opts: { A: "心不在焉", B: "正心修身", C: "格物致知", D: "有所忿懥" } },
-  { id: 21, q: "「君子不出家，而成教於國」，這句話的意思是：", ans: "A", opts: { A: "成德的人能把好的德教推廣普及到全國", B: "君子不必出家為僧，就可以報效國家", C: "成德者不必出門，在家講授經書就算盡忠了", D: "君子不必出門，就應該忘懷得失" } },
-  { id: 22, q: "「其本亂而末治者否矣」，這句話的意思是：", ans: "D", opts: { A: "修養己身，而欲國治家齊，是不可能的", B: "國治家齊之後，方能修養己身", C: "己身不修，則國不治家不齊，是不可能的", D: "己身不修，而欲國治家齊，是不可能的" } },
-  { id: 23, q: "「自天子以至於庶人，壹是皆以修身為本。其本亂而末治者否矣；其所厚者薄，而其所薄者厚，未之有也。」其中「所厚者」與「所薄者」，分別指的是：", ans: "B", opts: { A: "齊家、治國、平天下／修身", B: "修身／齊家、治國、平天下", C: "明明德／親民、止於至善", D: "親民、止於至善／明明德" } },
-  { id: 24, q: "〈康誥〉曰：「如保赤子。心誠求之，雖不中，不遠矣。」這句話可以用來說明：", ans: "D", opts: { A: "以忠事君之理", B: "以孝事親之理", C: "以弟事長之理", D: "以慈使眾之理" } },
-  { id: 25, q: "「其所令反其所好，而民不從」，意謂：", ans: "A", opts: { A: "在位者所發布的政令跟他本身的愛好相反，那麼人民便不會聽從", B: "人民不能投其(在位者)所好，國君便無法治理朝政", C: "在位者所發布的政令跟他的愛好相近，那就不會有人聽從", D: "人民違反政令，在位者得反其道而行" } },
-  { id: 26, q: "「人莫知其子之惡，莫知其苗之碩」，此句是在說明：", ans: "D", opts: { A: "心不正，不可以修其身", B: "家不齊，不可以治其國", C: "民不親，不可以止於至善", D: "身不修，不可以齊其家" } },
-  { id: 27, q: "以下「」中的字，何者不是動詞？", ans: "C", opts: { A: "大學之道，在「明」明德", B: "其所厚者「薄」，而其所薄者厚", C: "藏乎身不「恕」", D: "有所好「樂」，則不得其正" } },
-  { id: 28, q: "「知止而后有定，定而后能靜，靜而后能安，安而后能慮，慮而后能得」，其中「安而后能慮」一句的意思是：", ans: "B", opts: { A: "慮事要安靜，然後處境才能安全", B: "安於目前的處境，然後才能慮事精詳", C: "生於憂患，死於安樂", D: "安於學問的追求，然後才能深思熟慮，得到答案" } },
-  { id: 29, q: "「大學之道，在明明德，在親民，在止於至善」。關於此句的敘述，以下何者有誤？", ans: "A", opts: { A: "上「明」字為動詞；下「明」字為名詞", B: "「親民」即使民眾能日新又新，進步不已之意", C: "「止於至善」意謂達到至善的境界", D: "三者為《大學》之「三綱領」" } },
-  { id: 30, q: "《大學》八條目的實踐順序當以哪一項為樞紐？", ans: "C", opts: { A: "格物", B: "誠意", C: "修身", D: "平天下" } },
-  { id: 31, q: "(甲)正心；(乙)治國；(丙)誠意；(丁)齊家；(戊)修身。上述五者應如何排列才合於《大學》「八目」由先而後的實踐順序？", ans: "C", opts: { A: "甲乙丙丁戊", B: "乙丁戊甲丙", C: "丙甲戊丁乙", D: "丁戊丙乙甲" } },
-  { id: 32, q: "「天作孽，猶可違；自作孽，不可活。」意謂：", ans: "C", opts: { A: "天意難違", B: "無為而治", C: "咎由自取", D: "自求多福" } },
-  { id: 33, q: "「居之安，則資之深」句中「資之深」意謂：", ans: "B", opts: { A: "藉助的道理就比較深", B: "藉助這道理來做事，便會深遠而無窮盡", C: "學問能研究至深入的境界", D: "所得到的資源很深厚" } },
-  { id: 34, q: "「堯、舜帥天下以仁，而民從之」的「帥」字的字義和下列何者相同？", ans: "B", opts: { A: "三軍可奪「帥」也，匹夫不可奪志也", B: "子「帥」以正，孰敢不正", C: "棄車保「帥」", D: "朝以正班爵之義，「帥」長幼之序" } },
-  { id: 35, q: "下列選項「」中的字，何者字義與「人之其所親愛而辟焉」的「辟」字最接近？", ans: "A", opts: { A: "君子周而不「比」", B: "與其從「辟」人之士", C: "所藏乎身不「恕」", D: "雖不「中」，不遠矣" } },
-  { id: 36, q: "下列各句前後「」內的字，何者詞性前者為動詞，後者為名詞？", ans: "C", opts: { A: "大學之道，在「明」「明」德", B: "其家不可「教」，而能「教」人者", C: "無諸己，而后「非」諸人／苟或不然，人爭「非」之", D: "一家「仁」，一國興「仁」" } },
-  { id: 37, q: "下列各組「」內的字，前後意思相異的選項是：", ans: "B", opts: { A: "意「誠」而后心正／公孫衍、張儀，豈不「誠」大丈夫哉", B: "所厚者「薄」／厚古「薄」今", C: "有所好「樂」，則不得其正／仁者「樂」山，智者樂水", D: "「君」君、臣臣、父父、子子" } },
-  { id: 38, q: "「天命之謂性」的「天命」指的是甚麼意思？", ans: "B", opts: { A: "上天安排的命運", B: "天賦", C: "聽命行事", D: "自命不凡" } },
-  { id: 39, q: "「君子之道費而隱」，這句話中的「費」意思是：", ans: "B", opts: { A: "耗費", B: "廣大", C: "費力", D: "浪費" } },
-  { id: 40, q: "「君子之道費而隱」，這句話中的「隱」意思是：", ans: "C", opts: { A: "隱藏", B: "隱約", C: "精微", D: "隱匿" } },
-  { id: 41, q: "「致中和，天地位焉，萬物育焉」，「致」指的是甚麼意思？", ans: "C", opts: { A: "致力", B: "導致", C: "達到", D: "招致" } },
-  { id: 42, q: "下列哪個選項和「仁者，人也；親親為大」的概念最為相近？", ans: "B", opts: { A: "若使天下兼相愛，愛人若愛其身，猶有不孝者乎？視父兄與君若其身，惡施不孝？猶有不慈者乎", B: "君子之於物也，愛之而弗仁；於民也，仁之而弗親。親親而仁民，仁民而愛物", C: "今小為非，則知而非之。大為非攻國，則不知非，從而譽之，謂之義。此可謂知義與不義之辯乎", D: "天地不仁，以萬物為芻狗。聖人不仁，以百姓為芻狗" } },
-  { id: 43, q: "「故君子語大，天下莫能載焉；語小，天下莫能破焉。」「破」的意思是：", ans: "A", opts: { A: "分開", B: "破洞", C: "破裂", D: "攻破" } },
-  { id: 44, q: "「天命之謂性，率性之謂道，脩道之謂教。」其中「性」的意義為何？", ans: "A", opts: { A: "天性", B: "年齡", C: "廉潔", D: "恥辱" } },
-  { id: 45, q: "「天命之謂性，率性之謂道，脩道之謂教。」其中「天命」的意義為何？", ans: "A", opts: { A: "天賦", B: "命運", C: "遺傳", D: "傳承" } },
-  { id: 46, q: "子曰：「回之為人也，擇乎中庸，得一善，則拳拳服膺而弗失之矣。」這裡的「回」是指孔子的哪一位學生？", ans: "B", opts: { A: "子貢", B: "顏淵", C: "子我", D: "子路" } },
-  { id: 47, q: "子曰：「天下國家可均也，爵祿可辭也，白刃可蹈也，中庸不可能也。」其中「爵祿」的意義為何？", ans: "C", opts: { A: "祭祀用品", B: "酒杯", C: "官爵俸祿", D: "人民天下" } },
-  { id: 48, q: "「喜怒哀樂之未發，謂之中；發而皆中節，謂之『 』。」空格中應填入何字？", ans: "A", opts: { A: "和", B: "合", C: "禾", D: "劾" } },
-  { id: 49, q: "子曰：「天下國家可均也，爵祿可辭也，白刃可蹈也，中庸不可能也。」其中「白刃」的意義為何？", ans: "C", opts: { A: "祭祀用品", B: "酒杯", C: "鋒利的刀刃", D: "人民天下" } },
-  { id: 50, q: "「君子之道，辟如行遠必自邇，辟如登高必自卑。」其中「邇」與「卑」分指為何？", ans: "B", opts: { A: "耳、杯", B: "近、低", C: "遠、高", D: "長、短" } },
-  { id: 51, q: "詩曰：「妻子好合，如鼓瑟琴；兄弟既翕，和樂且耽；宜爾室家，樂爾妻帑。」其中的「兄弟既翕」指兄弟關係如何？", ans: "D", opts: { A: "緊張", B: "不睦", C: "冷漠", D: "融洽" } },
-  { id: 52, q: "詩曰：「妻子好合，如鼓瑟琴；兄弟既翕，和樂且耽；宜爾室家，樂爾妻帑。」其中的「帑」是指？", ans: "A", opts: { A: "子孫", B: "朋友", C: "岳父", D: "舅舅" } },
-  { id: 53, q: "子曰：「好學近乎知，力行近乎『 』，知恥近乎勇。」『 』應填入：", ans: "C", opts: { A: "道", B: "義", C: "仁", D: "智" } },
-  { id: 54, q: "「凡為天下國家有九經，曰：脩身也，尊賢也，親親也，敬大臣也，體群臣也，子庶民也，來百工也，柔遠人也」等共九項準則。上列還缺少一項為何？", ans: "B", opts: { A: "懷天子", B: "懷諸侯", C: "懷師尊", D: "懷人民" } },
-  { id: 55, q: "「天命之謂性，率性之謂道，修道之謂『 』」，空格中應填入何字？", ans: "C", opts: { A: "較", B: "醮", C: "教", D: "覺" } },
-  { id: 56, q: "子曰：「舜其大知也與！舜好問而好察邇言，隱惡而揚善，執其兩端，用其中於民。其斯以為舜乎！」，「邇」的意思是？", ans: "D", opts: { A: "低", B: "高", C: "遠", D: "近" } },
-  { id: 57, q: "子曰：「鬼神之為德，其盛矣乎！視之而弗見，聽之而弗聞，體物而不可遺。」孔子藉對鬼神的論述說明什麼道理？", ans: "D", opts: { A: "鬼神無所不在", B: "要敬重鬼神", C: "鬼神為無稽之談", D: "道無所不在" } },
-  { id: 58, q: "子曰：「舜其大孝也與！德為聖人，尊為天子，富有四海之內。宗廟饗之，子孫保之。」此段文字在說明哪一位孝順的天子？", ans: "B", opts: { A: "堯帝", B: "舜帝", C: "顓頊", D: "黃帝" } },
-  { id: 59, q: "詩曰：「嘉樂君子，憲憲令德！宜民宜人，受祿于天；保佑命之，自天申之！」這裡的「憲憲」是指？", ans: "A", opts: { A: "興盛顯明", B: "法規", C: "道理", D: "德性" } },
-  { id: 60, q: "哀公問政。子曰：「文武之政，布在方策。其人存，則其政舉；其人亡，則其政息。」孔子舉了哪兩位君主為例？", ans: "B", opts: { A: "漢文帝、漢武帝", B: "周文王、周武王", C: "唐太宗、武則天", D: "秦始皇、秦二世" } },
-  { id: 61, q: "「天下之達道五」，指天下人共有的倫常關係有五項，下列何者為非？", ans: "D", opts: { A: "君臣", B: "父子", C: "夫婦", D: "師生" } },
-  { id: 62, q: "「君子中庸，小人反中庸。君子之中庸也，君子而時中；小人之反中庸也，小人而無『 』也。」空格中應填入：", ans: "C", opts: { A: "天命", B: "中和", C: "忌憚", D: "率性" } },
-  { id: 63, q: "子曰：「回之為人也，擇乎中庸，得一善，則拳拳服膺而弗失之矣。」「拳拳服膺」意思是：", ans: "B", opts: { A: "緊緊的握拳", B: "牢牢的放在心上", C: "服從", D: "以上皆非" } },
-  { id: 64, q: "「在上位，不陵下；在下位，不援上。」當中的「陵」意思是：", ans: "D", opts: { A: "墳墓", B: "丘陵", C: "超越", D: "欺壓、侵凌" } },
-  { id: 65, q: "「君子之道，辟如行遠，必自『 』；辟如登高，必自『 』。」空格中應填入何字？", ans: "A", opts: { A: "邇，卑", B: "卑，邇", C: "爾，低", D: "喜，弊" } },
-  { id: 66, q: "「愚而好自『 』，賤而好自『 』，生乎今之世，反古之道。如此者，災及其身者也。」空格中應填入何字？", ans: "B", opts: { A: "專，用", B: "用，專", C: "喜，卑", D: "樂，怒" } },
-  { id: 67, q: "「致中和，天地位焉，萬物『 』焉。」空格應填入：", ans: "A", opts: { A: "育", B: "玉", C: "欲", D: "遇" } },
-  { id: 68, q: "「仲尼祖述堯舜，憲章文武，上律天時，下襲水土。」這句中的「祖述」意思是：", ans: "C", opts: { A: "祖先", B: "敘述", C: "效法、遵循", D: "記述" } },
-  { id: 69, q: "「仲尼祖述堯舜，憲章文武，上律天時，下襲水土。」這句中的「憲章」意思是：", ans: "A", opts: { A: "遵從法度", B: "法令", C: "規章", D: "以上皆非" } },
-  { id: 70, q: "「莫見乎隱，莫顯乎微。故君子慎其獨也。」「見」的意思是？", ans: "A", opts: { A: "顯現", B: "見識", C: "淺見", D: "見賢思齊" } },
-  { id: 71, q: "「喜怒哀樂之未發，謂之中；發而皆中節，謂之和。」「節」指的是甚麼意思？", ans: "A", opts: { A: "節度法度", B: "志節", C: "節日", D: "節制" } },
-  { id: 72, q: "「君子素其位而行，不願乎其外。」這句話中的「素」意思是：", ans: "A", opts: { A: "現在（所處的地位）", B: "質樸無華", C: "白色", D: "事物的本質" } },
-  { id: 73, q: "「在上位，不陵下；在下位，不援上。」當中的「援」意思是：", ans: "C", opts: { A: "援助", B: "引用", C: "攀援（巴結）", D: "支援" } },
-  { id: 74, q: "「辟如大地之無不持載，無不覆幬。」當中的「覆幬」意思是：", ans: "A", opts: { A: "覆蓋", B: "翻覆", C: "答覆", D: "覆議" } },
-  { id: 75, q: "「辟如大地之無不持載，無不覆幬。」「幬」與哪個字的讀音相同？", ans: "A", opts: { A: "道", B: "壽", C: "巾", D: "島" } },
-  { id: 76, q: "「辟如四時之錯行，如日月之代明。」當中的「代明」意思是：", ans: "B", opts: { A: "代替", B: "交替光明，循環變化", C: "交錯運行", D: "代勞" } },
-  { id: 77, q: "「萬物並育而不『 』，道並行而不『 』，小德川流，大德敦化。此天地之所以為大也！」空格應填入：", ans: "A", opts: { A: "相害，相悖", B: "相悖，相害", C: "雜亂，交錯", D: "覆蓋，交疊" } },
-  { id: 78, q: "「遠之則有『 』，近之則不『 』。」空格應填入：", ans: "D", opts: { A: "妄，惡", B: "惡，妄", C: "厭，望", D: "望，厭" } },
-  { id: 79, q: "「大哉聖人之道！『 』乎！發育萬物，峻極於天。『 』大哉！」空格應填入：", ans: "A", opts: { A: "洋洋，優優", B: "優優，洋洋", C: "陽陽，悠悠", D: "悠悠，陽陽" } },
-  { id: 80, q: "「故天之生物，必因其材而篤焉」，「材」指的是甚麼意思？", ans: "A", opts: { A: "資質", B: "材料", C: "題材", D: "以上皆非" } },
-  { id: 81, q: "子曰：「中庸其至矣乎！民鮮能久矣！」這句中的「鮮」是甚麼意思？", ans: "A", opts: { A: "少", B: "鮮豔", C: "新奇", D: "美好" } },
-  { id: 82, q: "「天命之謂性，率性之謂道」，「率」指的是甚麼意思？", ans: "B", opts: { A: "輕率", B: "遵循", C: "坦率", D: "率領" } },
-  { id: 83, q: "「故天之生物，必因其材而篤焉」，「篤」指的是甚麼意思？", ans: "D", opts: { A: "篤實", B: "篤定", C: "篤學", D: "厚待" } },
-  { id: 84, q: "「上不怨天，下不尤人。」「尤」指的是甚麼意思？", ans: "C", opts: { A: "抱怨", B: "特別", C: "怪罪", D: "過失" } },
-  { id: 85, q: "「自反而不縮，雖褐寬博，吾不惴焉？」句中「自反而不縮」意謂：", ans: "C", opts: { A: "自我反省，一點也不畏縮", B: "自己反省，確實是義理正直", C: "自我反省而覺得理不直", D: "自我反省，沒有不對" } },
-  { id: 86, q: "「如今這樣年成，兒子不怕爹娘，百姓不怕官府的時候，虧你□□□地坐在監裡。」缺空的成語是：", ans: "D", opts: { A: "相習成風", B: "移風易俗", C: "粉飾太平", D: "心悅誠服" } },
-  { id: 87, q: "孟子所謂的「四端」乃指：", ans: "B", opts: { A: "孝悌忠信", B: "仁義禮智", C: "手足四肢", D: "禮義廉恥" } },
-  { id: 88, q: "「男女授受不親」是指：", ans: "B", opts: { A: "男女之間不做親密動作", B: "男女之間不親手遞接東西", C: "好男不吃眼前虧", D: "兩性平等" } },
-  { id: 89, q: "「天下溺，援之以道」句中「援之以道」是指：", ans: "A", opts: { A: "以王道政治來拯救天下人民", B: "接受他人援助", C: "聚集眾人來幫助窮苦人家", D: "每月定時幫助他人" } },
-  { id: 90, q: "「若於齊，則未有處也；無處而餽之，是貨之也。」意謂在齊國時：", ans: "C", opts: { A: "出處未定，而以貨財取我，是以我為奇貨可居也", B: "尚未出仕，而餽我財貨，是濟我窮困也", C: "並無事故，於義未有所處，而以財貨取我，是欲使懷惠也", D: "決心歸隱，無需財貨，而以財貨取我，是以我為貪財之人" } },
-  { id: 91, q: "「天之方蹶，無然泄泄」是指：", ans: "C", opts: { A: "上天的旨意，是沒有人可以忤逆的", B: "天地之廣大，不是我們一般可以想像的", C: "上天正要顛覆改變，不要喋喋多言", D: "大自然的變化，不是我們可以控制的" } },
-  { id: 92, q: "「天下溺，援之以道」句中的「道」指的是：", ans: "D", opts: { A: "行天下之正道", B: "生存之道", C: "求學的方法", D: "王道政治" } },
-  { id: 93, q: "下列何者不在「五音」之中？", ans: "A", opts: { A: "廷", B: "徵", C: "角", D: "羽" } },
-  { id: 94, q: "「小子聽之，清斯濯纓，濁斯濯足矣，自取之也。」此句為何人所說？", ans: "D", opts: { A: "孟子", B: "老子", C: "墨子", D: "孔子" } },
-  { id: 95, q: "「今之欲王者，猶七年之病，求三年之艾也，苟為不畜，終身不得。」句中「猶七年之病，求三年之艾」意謂？", ans: "D", opts: { A: "求仁心切", B: "好高騖遠", C: "求才若渴", D: "及時圖之，或猶可及" } },
-  { id: 96, q: "下列注音，何者為是？", ans: "B", opts: { A: "雖欲無「王」：音ㄨㄤˊ", B: "「鸇」也：音ㄓㄢ", C: "苟為不「畜」：音ㄨˋ", D: "「獺」也：音ㄊㄚˋ" } },
-  { id: 97, q: "孟子示人「君子深造之以道，欲其自得之也。」的目的，在戒人在學習上不可：", ans: "B", opts: { A: "暴飲暴食", B: "囫圇吞棗", C: "旁門左道", D: "有頭無尾" } },
-  { id: 98, q: "「居之安，則資之深。」意謂：", ans: "B", opts: { A: "心安才能理得", B: "學固才廣用", C: "有土斯有財", D: "取之不禁，用之不竭" } },
-  { id: 99, q: "「資之深，則取之左右逢其原。」句中的「左右逢其原」意謂：", ans: "A", opts: { A: "應用所學，得心應手", B: "交際廣闊，無往不利", C: "資源豐富，享受不絕", D: "資質聰敏，得天獨厚" } },
-  { id: 100, q: "「七八月之閒雨集，溝澮皆盈，其涸也，可立而待也。」句中「可立而待也」言：", ans: "D", opts: { A: "立之久", B: "待之急", C: "心之躁", D: "時之短" } },
-  { id: 101, q: "「七八月之閒雨集，溝澮皆盈，其涸也，可立而待也。」是勉人學習當：", ans: "C", opts: { A: "有耐心", B: "有恆心", C: "有根本", D: "有目標" } },
-  { id: 102, q: "「七八月之閒雨集，溝澮皆盈。」句中「溝澮皆盈」是形容：", ans: "A", opts: { A: "水溢池滿", B: "水落石出", C: "水到渠成", D: "水陸雜陳" } },
-  { id: 103, q: "「君之視臣如手足，則臣視君如腹心。」這樣的君臣對待是：", ans: "B", opts: { A: "以牙還牙", B: "肝膽相照", C: "口蜜腹劍", D: "各取所需" } },
-  { id: 104, q: "孟子認為君子之異於人者在：", ans: "A", opts: { A: "其存心", B: "其天賦", C: "其出身", D: "其努力" } },
-  { id: 105, q: "君子曰：「此亦妄人也已矣！如此，則與禽獸奚擇哉？」表示：", ans: "C", opts: { A: "妄人比禽獸不如", B: "不仁不禮之人無需與之計較", C: "無禮之人與禽獸有何分別", D: "禽獸與妄作之人無從選擇" } },
-  { id: 106, q: "君子曰：「此亦妄人也已矣！如此，則與禽獸奚擇哉？」中的「妄人」指：", ans: "A", opts: { A: "狂妄無知，言行荒唐之人", B: "知錯能改，卻不斷犯過之人", C: "妄加猜疑，心猿意馬之人", D: "行事乖離，意志不堅之人" } },
-  { id: 107, q: "「君之視臣如手足，則臣視君如腹心，君之視臣如犬馬，則臣視君如國人。」中的「視」指：", ans: "C", opts: { A: "看見", B: "視力", C: "對待", D: "觀察" } },
-  { id: 108, q: "「禹思天下有溺者，由己溺之也」，句中「由」字可以換為：", ans: "A", opts: { A: "猶", B: "尤", C: "猷", D: "悠" } },
-  { id: 109, q: "「禮，為舊君有服。」說明依據儀禮喪服：", ans: "D", opts: { A: "君臣喪服各有規定，不可躐等", B: "臣民當為亡國的國君服喪", C: "全國臣民，要為國君服喪三年", D: "離職的臣子，為舊君服三月喪" } },
-  { id: 110, q: "「其良人出，則必饜酒肉而後反。」意謂：", ans: "C", opts: { A: "良人必買酒菜回家", B: "遇良辰吉日出門必吃飽喝足而返", C: "其夫出門必飽餐而回", D: "與夫出門，必能有所得歸" } },
-  { id: 111, q: "「中也養不中，才也養不才，故人樂有賢父兄也。」意謂：", ans: "B", opts: { A: "人人樂於教育英才", B: "賢父兄包容並幫助不才子弟", C: "博施濟眾天心歸安", D: "行中庸之道者亦有才德" } },
-  { id: 112, q: "孟子曰：「禹、稷、顏回同道。」理由是：", ans: "A", opts: { A: "聖賢之道，進則救民，退而修己，同垂德化於後世", B: "禹治水，稷教民稼穡，顏回居陋巷，同守勤儉之道", C: "禹稷教化天下，顏回其心三月不達仁", D: "國有道，不變塞焉，國無道，至死不變，其心剛強不屈" } },
-  { id: 113, q: "孟子說：「君子有終身之憂」，所「憂」者為何？", ans: "D", opts: { A: "人以橫逆待我", B: "德之不脩，學之不講，聞義不能徙，不善不能改", C: "中也棄不中，才也棄不才", D: "憂不若虞舜" } },
-  { id: 114, q: "下列何者不符合孟子對「為學」的觀點？", ans: "C", opts: { A: "深造之以道", B: "原泉混混，不舍晝夜", C: "聲聞過情", D: "盈科而後進" } },
-  { id: 115, q: "孟子讚美禹、稷、顏回同道，下列何者為非？", ans: "D", opts: { A: "天下有溺者，由己溺之", B: "天下有飢者，由己飢之", C: "安貧樂道", D: "非其君不事，非其民不使" } },
-  { id: 116, q: "下列各項「」中的字義，兩兩相同者為何？", ans: "B", opts: { A: "盈科而後「放」乎四海／學問之道無他，求其「放」心而已矣", B: "患有所不「辟」也／豈若從「辟」世之士哉", C: "行「拂」亂其所為／入則無法家「拂」士", D: "「鈞」是人也，或為大人，或為小人／吾力足以舉百「鈞」，而不足以舉一羽" } },
-  { id: 117, q: "「殀壽不貳，修身以俟之，所以立命也。」說明：", ans: "A", opts: { A: "不論窮通，皆以修身為本", B: "修身可以延長壽避夭折", C: "順應命運，生死不二心", D: "命裡註定，萬般不由人" } },
-  { id: 118, q: "「中天下而立，定四海之民，君子樂之，所性不存焉。」句中「中天下而立」意謂：", ans: "B", opts: { A: "聲名如日中天", B: "居王位行大政", C: "行中庸之道", D: "立身於中原" } },
-  { id: 119, q: "孟子曾論及「不仁之患」，以下何者是他論旨的起點？", ans: "B", opts: { A: "志士仁人，無求生以害仁，有殺身以成仁", B: "三代之得天下也以仁，其失天下也以不仁", C: "仁則榮，不仁則辱；今惡辱而居不仁，是猶惡溼而居下也", D: "仁不可為眾也" } },
-  { id: 120, q: "「故觀於海者難為水，遊於聖人之門者難為言。」是因為：", ans: "D", opts: { A: "眼高手低", B: "心高氣傲", C: "百聞不如一見", D: "所見甚大" } },
-  { id: 121, q: "「遊於聖人之門者難為言」喻：", ans: "A", opts: { A: "所見既大，則其餘不足觀", B: "見異思遷，為聖人之徒所不取", C: "旁門左道者無法與聖人之門同為主流", D: "眼光遠大者不輕易與人論斷事理" } },
-  { id: 122, q: "「日月有明，容光必照焉。」說明日月光明的本體：", ans: "D", opts: { A: "相互爭輝", B: "剛健不已", C: "有容乃大", D: "無遠弗屆" } },
-  { id: 123, q: "「日月有明，容光必照焉。」句中「容光必照焉」意謂：", ans: "B", opts: { A: "凡容光之鏡，必能反照日月", B: "凡容光之隙，無所不照", C: "凡採光之處，必得日月之明", D: "凡如日月之明者，必如容光之耀眼" } },
-  { id: 124, q: "「流水之為物也，不盈科不行。」說明為學：", ans: "A", opts: { A: "當盈科而後進", B: "不登高山，不知天下之大", C: "如人飲水，冷暖自知", D: "如水有本，方能精進不已" } },
-  { id: 125, q: "「掘井九軔而不及泉，猶為棄井也。」意近於：", ans: "C", opts: { A: "功不唐捐", B: "緣木求魚", C: "功虧一簣", D: "鍥而不捨" } },
-  { id: 126, q: "「居仁由義，大人之事備矣。」句中「大人之事」指：", ans: "A", opts: { A: "公卿大人治理天下之事", B: "束帶立朝外交之事", C: "治賦率軍稅務之事", D: "成年齊家立業之事" } },
-  { id: 127, q: "「萬物皆備於我，反身而『 』，樂莫大焉。」缺空應填：", ans: "C", opts: { A: "仁", B: "恕", C: "誠", D: "義" } },
-  { id: 128, q: "「君子有三樂」下列何者不包含在其中？", ans: "B", opts: { A: "得天下英才而教育之", B: "王天下", C: "父母俱存，兄弟無故", D: "仰不愧於天，俯不怍於地" } },
-  { id: 129, q: "君子用來教育學生的方法有五，其中何者為以君子自己的德範或嘉言學說，感化影響未及時受教之人？", ans: "D", opts: { A: "有如時雨化之者", B: "有成德者", C: "有達財者", D: "有私淑艾者" } },
-  { id: 130, q: "孟子曰：「君子有三樂，而王天下不與存焉。」句中的「與」字之義是：", ans: "B", opts: { A: "存在", B: "參與", C: "贊成", D: "同時" } },
-  { id: 131, q: "「為政以德，譬如北辰，居其所，而眾星拱之。」意近於：", ans: "B", opts: { A: "鳴琴垂拱，不言而化", B: "恭己正南面而王", C: "束帶立於朝，可使與賓客言", D: "舉直錯諸枉，則民服" } },
-  { id: 132, q: "「使民敬忠以勸」意謂為政者：", ans: "D", opts: { A: "應該要態度誠懇而且多鼓勵百姓", B: "讓恭敬忠心的臣子去勸導百姓向善", C: "多勸勉百姓做到恭敬忠誠", D: "教導人民對上恭敬盡忠，又能互相勸勉向善" } },
-  { id: 133, q: "「道之以政，齊之以刑，民免而無恥」意近於：", ans: "A", opts: { A: "雖董之以嚴刑，震之以威怒，終苟免而不懷仁", B: "毀仁惡士，近於刑人", C: "若無恆產，則無恆心；若無恆心，放辟邪侈無不為矣", D: "刑罰不中，則民無所措手足" } },
-  { id: 134, q: "「先行其言而後從之」、「其言之不作，則為之也難」、「古者言之不出，恥躬之不逮也」數語，足見孔子殷殷勉人：", ans: "B", opts: { A: "當知辯才無礙的重要", B: "敏於事而慎於言", C: "當悟知易行難的道理", D: "多聽從他人意見，切勿剛愎自用" } },
-  { id: 135, q: "(甲)學而不思則罔，思而不學則殆(乙)吾嘗終日不食，終夜不寢，以思，無益，不如學也(丙)吾嘗終日而思矣，不如須臾之所學也。以上三段文字對學與思的看法，下列哪一個選項不妥當？", ans: "C", opts: { A: "丙不如「須臾」之所學，「須臾」意為片刻、短暫", B: "乙丙強調空想無益，不如實際學習", C: "學而不思則「罔」，「罔」字意為「欺罔不實在」", D: "甲強調學思並重" } },
-  { id: 136, q: "(甲)吾十「有」五而志於學(乙)「有」酒食先生饌(丙)「有」美玉於斯，韞匵而藏諸(丁)爾來二十「有」一年矣(戊)「有」清一朝，外患頻仍，國勢漸衰。以上各句中的「有」字之意義，下列哪一項正確？", ans: "A", opts: { A: "甲丁同", B: "丁戊同", C: "乙丙丁同", D: "甲戊同" } },
-  { id: 137, q: "(甲)不惑(乙)耳順(丙)知天命(丁)而立(戊)從心所欲，不踰矩。孔子自述修行為學的進程，依序是：", ans: "B", opts: { A: "甲丁乙丙戊", B: "丁甲丙乙戊", C: "乙戊丙丁甲", D: "丁乙甲戊丙" } },
-  { id: 138, q: "下列各組字音完全相同的有：", ans: "C", opts: { A: "美「饌」／「撰」寫／「巽」與之言", B: "教「誨」／「晦」暗／後「悔」", C: "危「殆」／「怠」惰／「迨」及", D: "俯「拾」／「啜」泣／「輟」學" } },
-  { id: 139, q: "「為政以德，譬如北辰，居其所，而眾星共之。」意謂以德治國，將：", ans: "B", opts: { A: "可收速效", B: "可得民心", C: "符合天命", D: "民生富樂" } },
-  { id: 140, q: "「道之以政，齊之以刑，民免而無恥。」意謂：", ans: "A", opts: { A: "政刑不是治民的根本", B: "嚴政酷刑可以使人民免於無恥", C: "逃避政刑的人民是無恥的", D: "以政刑治民，人民將免於陷入恥辱" } },
-  { id: 141, q: "「有恥且格」的「格」字，意同於：", ans: "C", opts: { A: "「格」殺勿論", B: "近體詩有一定的「格」律", C: "「格」君心之非", D: "人「格」高潔" } },
-  { id: 142, q: "下列有關年齡的代稱，何者錯誤？", ans: "D", opts: { A: "志學之年：十五歲", B: "而立之年：三十歲", C: "不惑之年：四十歲", D: "耳順之年：五十歲" } },
-  { id: 143, q: "「先行其言，而後從之。」意謂：", ans: "D", opts: { A: "先照別人的話做，然後才問原因", B: "先實踐自己諾言，而後聽從別人意見", C: "先奉行輿論，而後從長計議", D: "先做後說，不要空談" } },
-  { id: 144, q: "孔子應答孟懿子、孟武伯、子游、子夏等人之問孝，論述重點各異，這可以看出孔子的：", ans: "D", opts: { A: "擇善固執", B: "著重啟發", C: "舉一反三", D: "因材施教" } },
-  { id: 145, q: "子曰：「由！誨女知之乎！知之為知之，不知為不知，是知也。」此章孔子在強調何者的重要性？", ans: "A", opts: { A: "真誠", B: "力行", C: "學問", D: "教育" } },
-  { id: 146, q: "諸葛亮出師表：「親賢臣，遠小人，此先漢之所以興隆也；親小人，遠賢臣，此後漢之所以傾頹也。」其意旨與下列何句可相互佐證？", ans: "C", opts: { A: "為政以德，譬如北辰，居其所，而眾星共之", B: "道之以德，齊之以禮，有恥且格", C: "舉直錯諸枉，則民服；舉枉錯諸直，則民不服", D: "臨之以莊，則敬；孝慈則忠；舉善而教不能，則勸" } },
-  { id: 147, q: "「有事，弟子服其勞。」句中「弟子」一詞義同於下列何者？", ans: "B", opts: { A: "「弟子」執好學之禮", B: "「弟子」入則孝，出則弟", C: "師不必賢於「弟子」", D: "孔子坐，「弟子」侍" } },
-  { id: 148, q: "子夏問孝。子曰：「色難。」孔子意謂孝親要：", ans: "B", opts: { A: "注意父母的臉色", B: "和顏悅色去奉事", C: "照顧其身體健康", D: "使父母喜形於色" } },
-  { id: 149, q: "子曰：「視其所以，觀其所由，察其所安。」這是在教導我們：", ans: "D", opts: { A: "治學之道", B: "處事之方", C: "修德之訣", D: "觀人之法" } },
-  { id: 150, q: "下列通同字，何者錯誤？", ans: "D", opts: { A: "「道」之以政：導", B: "眾星「共」之：拱", C: "學而不思則「罔」：惘", D: "舉枉「錯」諸直：挫" } },
-  { id: 151, q: "下列讀音，何者正確？", ans: "A", opts: { A: "人焉「廋」哉：ㄙㄡ", B: "「諡」號：ㄧˋ", C: "十「有」五而志於學：ㄧㄡˇ", D: "有酒食，先生「饌」：ㄓㄨㄢˋ" } },
-  { id: 152, q: "「曾是以為孝乎」的「曾」字，與下列哪一句的「曾」字意義相近？", ans: "B", opts: { A: "曾經滄海難為水（元稹詩）", B: "自其變者而觀之，天地「曾」不能以一瞬（前赤壁賦）", C: "「曾」益其所不能（孟子告子篇）", D: "臨長流，望「曾」城（陶淵明遊斜川詩序）" } },
-  { id: 153, q: "下列「」中的字義，何者兩兩相同？", ans: "D", opts: { A: "上「以」此死東市／不拘於「時」", B: "著「論」準「過」秦／故山殊可「過」", C: "卒「以」吾郡之發憤一擊／學而「時」習之", D: "歲得帛千匹，亦「足」富樂／士志於道，而恥惡衣惡食者，不「足」與議也" } },
-  { id: 154, q: "下列文句中，成語使用完全正確的選項是：", ans: "D", opts: { A: "動物園中的無尾熊，一見到尤加利樹，就立刻行將就木，準備飽餐一頓", B: "現今社會流行犬馬之養，飼養寵物大行其道", C: "老高不務正業，行搶為生，兒子又克紹箕裘，擄人勒贖，終至父子同時鋃鐺下獄", D: "緋聞纏身的影星，提起自己的拍片計畫，說得頭頭是道，一詢及緋聞事件，立刻閃爍其詞，顯得諱莫如深" } },
-  { id: 155, q: "禮記祭義篇：「孝子之有深愛者，必有和氣；有和氣者，必有愉色；有愉色者，必有婉容。」這一段文字的主旨，與下列哪一項相近？", ans: "A", opts: { A: "孔子答子夏問孝，強調要能和顏悅色，承歡膝下", B: "孔子答孟武伯問孝，要多觀察父母氣色，了解其健康狀況", C: "孔子答子游問孝：「今之孝者，是謂能養。」", D: "孔子教人，為人子女應該知道父母的年齡，並表示高興" } },
-  { id: 156, q: "下列敘述，何者正確？", ans: "C", opts: { A: "「察其所安」：觀察他安的是什麼心，動機是什麼", B: "「視其所以」：看他他和哪些人共事", C: "「觀其所由」：觀察所做的事、行為表現", D: "「人焉廋哉」：這個人怎會心安理得呢" } },
-  { id: 157, q: "「君子不器」意謂君子：", ans: "D", opts: { A: "待人大方不吝嗇", B: "做事靈活，遇事不專斷", C: "知所權變", D: "不限於一才一藝" } },
-  { id: 158, q: "孔子答子貢問君子，說道：「先行其言而後從之。」孔子旨在說明君子做事的態度要：", ans: "D", opts: { A: "三思而後行", B: "先斬後奏", C: "先說再做", D: "重在力行，而非空言" } },
-  { id: 159, q: "子曰：「由！誨女知之乎！知之為知之，不知為不知，是知也。」下列敘述，何者正確？", ans: "A", opts: { A: "孔子強調「真知」的道理", B: "「知之為知之」意指人有生而知之者", C: "「不知為不知」意謂強不知以為知，也是真知", D: "由，就是子游" } },
-  { id: 160, q: "「舉直錯諸枉」的為政方法，與下列哪一句相近？", ans: "B", opts: { A: "親小人，遠賢臣", B: "舉善而教不能", C: "人君無諫臣則失政", D: "見賢思齊，見不賢則內自省" } },
-  { id: 161, q: "關於「人而不仁，如禮何？人而不仁，如樂何」的說明，何者有誤？", ans: "D", opts: { A: "「人」指當時的執政者", B: "「而」是「如果」之意", C: "意指禮樂制度的根本在仁心", D: "強調只要有仁心，可省去禮樂" } },
-  { id: 162, q: "子貢欲去告朔之餼羊。子曰：「賜也！爾愛其羊，我愛其禮。」孔子認為：", ans: "B", opts: { A: "行禮不可拘泥", B: "禮的節文要保存", C: "待人要依禮而行", D: "犧牲有違仁心" } },
-  { id: 163, q: "子曰：「君子無所爭，必也射乎！揖讓而升下，而飲，其爭也君子。」本章在表現君子的：", ans: "D", opts: { A: "學識淵博", B: "意志堅定", C: "體魄雄健", D: "風度雍容" } },
-  { id: 164, q: "定公問：「君使臣，臣事君，如之何？」孔子對曰：「君使臣以禮，臣事君以忠。」孔子在說明君臣相處應：", ans: "C", opts: { A: "以禮相待", B: "遵從儀禮", C: "各盡其分", D: "隨機應變" } },
-  { id: 165, q: "下列談禮的章句，何者意旨相近？", ans: "D", opts: { A: "「人而不仁，如禮何」與「子入大廟，每事問」", B: "「禮，與其奢也，寧儉」與「爾愛其羊，我愛其禮」", C: "「君子無所爭，必也射乎」與「郁郁乎文哉，吾從周」", D: "「喪，與其易也，寧戚」與「臨喪不哀，吾何以觀之哉」" } },
-  { id: 166, q: "下列讀音，何者正確？", ans: "A", opts: { A: "「鄹」人：ㄗㄡ", B: "叔梁「紇」：ㄏㄜˊ", C: "「告」朔：ㄍㄠˋ", D: "「餼」羊：ㄒㄧˋ" } },
-  { id: 167, q: "林放問禮之本。子曰：「大哉問！禮，與其奢也，寧儉；喪，與其易也，寧戚。」由本章可知：", ans: "A", opts: { A: "禮宜重質不重文", B: "儉省哀戚是文", C: "奢侈周備是質", D: "奢易比儉戚較近禮的根本" } },
-  { id: 168, q: "「君子無所爭，必也射乎！揖讓而升下、而飲，其爭也君子。」意在強調：", ans: "C", opts: { A: "射箭技藝的重要性", B: "君子須文武兼修", C: "君子之爭，不失雍容風度", D: "君子學養豐富，無所不能" } },
-  { id: 169, q: "子曰：「周監於二代，郁郁乎文哉！吾從周。」下列闡釋，何者正確？", ans: "C", opts: { A: "二代指唐堯、虞舜", B: "孔子讚美周朝沿襲二代制度，無所損益", C: "孔子主張遵從周朝的禮樂制度", D: "孔子讚歎周朝文風鼎盛，文學成就十分可觀" } },
-  { id: 170, q: "子入大廟，每事問。或曰：「孰謂鄹人之子知禮乎？入大廟，每事問。」子聞之，曰：「是禮也。」此章所呈顯的孔子態度、精神，下列敘述何者無關？", ans: "D", opts: { A: "對祭祀大典的誠敬謹慎", B: "好禮", C: "好問、好求證", D: "怡然自得" } },
-  { id: 171, q: "子貢欲去告朔之餼羊。子曰：「賜也！爾愛其羊，我愛其禮。」由本章可知：", ans: "A", opts: { A: "孔子重視古禮的保存", B: "孔子認為犧牲羊有違仁德", C: "子貢盛讚告朔舊禮的莊嚴神聖", D: "孔子以為虛應故事的禮儀形式應當廢去" } },
-  { id: 172, q: "「君使臣以禮，臣事君以忠」說明：", ans: "B", opts: { A: "君臣治民須盡禮盡忠", B: "君臣相待要各盡其分", C: "君臣觀為君尊臣卑的絕對關係", D: "親賢臣遠小人，則君臣相安" } },
-  { id: 173, q: "子入大廟，每事問。或曰：「孰謂鄹人之子知禮乎？入大廟，每事問。」其中「鄹人之子」指：", ans: "A", opts: { A: "孔子", B: "子路", C: "周公", D: "顏淵" } },
-  { id: 174, q: "林放問禮之本。子曰：「大哉問！禮，與其奢也，寧儉；喪，與其易也，寧戚。」可見禮的根本在：", ans: "C", opts: { A: "減少繁文縟節", B: "擴大解釋範圍", C: "實質重於形式", D: "踐履重於述說" } },
-  { id: 175, q: "「里仁為美，擇不處仁，焉得知」的主旨說明，下列何者正確？", ans: "A", opts: { A: "教人慎重選擇環境", B: "旨同於「德不孤，必有鄰」", C: "表現仁者不因環境而失其本心", D: "分辨仁者與智者的差別" } },
-  { id: 176, q: "「士志於道，而恥惡衣惡食者，未足與議也。」本章旨趣與下列何者最不相近？", ans: "A", opts: { A: "苟志於仁矣，無惡也", B: "君子食無求飽，居無求安", C: "士而懷居，不足以為士矣", D: "君子懷德，小人懷土" } },
-  { id: 177, q: "「君子之於天下也，無適也，無莫也，義之與比。」意謂君子：", ans: "D", opts: { A: "無入而不自得", B: "堅守正義，不阿附盲從", C: "不論人是非，喜與義人為鄰", D: "不固執成見，只依從合理正當的做法" } },
-  { id: 178, q: "「放於利而行，多怨。」乃孔子戒人：", ans: "A", opts: { A: "勿重利招怨", B: "勿挾怨報復", C: "勉力行善以利人", D: "勿與民爭利" } },
-  { id: 179, q: "「亂引軍勝。」「亂」係指擾亂『 』之軍事步驟。", ans: "B", opts: { A: "敵軍", B: "我軍", C: "友軍", D: "以上皆是" } },
-  { id: 180, q: "「由不『虞』之道」：", ans: "A", opts: { A: "指預料之意", B: "指掌握得道之意", C: "指疲勞之意", D: "戒備" } },
-  { id: 181, q: "「道、天、地、將、法」：「道」是？", ans: "A", opts: { A: "主義", B: "時間", C: "精神", D: "理論" } },
-  { id: 182, q: "「以虞待不虞者勝。」「虞」係指：", ans: "B", opts: { A: "勇氣", B: "戒備", C: "安逸", D: "指掌握得道之意" } },
-  { id: 183, q: "「歸師勿過。」「過」係指：", ans: "A", opts: { A: "窮追", B: "邀功", C: "責難", D: "停止" } },
-  { id: 184, q: "「鄉間」是指：", ans: "B", opts: { A: "為敵之間諜", B: "為我之間諜", C: "神算", D: "鄉下" } },
-  { id: 185, q: "「守則不足。」意指守勢將導致：", ans: "A", opts: { A: "備多力分", B: "糧草不足", C: "士氣低落", D: "力量不夠" } },
-  { id: 186, q: "其次「伐兵」係指：", ans: "B", opts: { A: "運用防禦，戰勝敵人", B: "運用野戰，戰勝敵人", C: "運用攻擊，戰勝敵人", D: "運用戰術，戰勝敵人" } },
-  { id: 187, q: "「當吾廿『鍾』」係指：", ans: "A", opts: { A: "指容量單位", B: "指重量單位", C: "指數量之意", D: "指長度單位" } },
-  { id: 188, q: "「廟算」係指：", ans: "C", opts: { A: "集結", B: "卜卦", C: "計畫", D: "神算" } },
-  { id: 189, q: "「貴陽而賤陰」中「貴陽」指的是：", ans: "B", opts: { A: "指地物而言", B: "指方向而言", C: "指四季而言", D: "指物價而言" } },
-  { id: 190, q: "「險形之地」指的是：", ans: "C", opts: { A: "一般為最短小之隘路", B: "一般為敵我各據有利之形勢", C: "一般為重要隘關口", D: "指危險的地方" } },
-  { id: 191, q: "「合軍聚眾，交和而舍。」「舍」係指：", ans: "B", opts: { A: "捨棄", B: "宿營", C: "展開", D: "房舍" } },
-  { id: 192, q: "「舉一反三」意近：", ans: "D", opts: { A: "推類引申", B: "聞一知十", C: "觸類旁通", D: "以上皆是" } },
-  { id: 193, q: "「絕水必遠水」中「絕水」指的是：", ans: "B", opts: { A: "即死地之意", B: "即渡河之意", C: "即開闊之意", D: "以上皆是" } },
-  { id: 194, q: "「卑而驕之」指的是：", ans: "B", opts: { A: "故做我軍兵力強大使敵人害怕", B: "故示卑弱，以長敵之驕恣", C: "故示軟弱將我軍實力藏匿起來", D: "以上皆是" } },
-  { id: 195, q: "「道、天、地、將、法」：「道」指的是：", ans: "A", opts: { A: "主義", B: "時間", C: "精神", D: "道義" } },
-  { id: 196, q: "「因而利之」指的是：", ans: "C", opts: { A: "告訴敵虛假之事以利誘之", B: "可以戰勝敵人就殲滅他", C: "收買而利用之", D: "因此對己方有利" } },
-  { id: 197, q: "「兵者，國之大事。」「兵」係指：", ans: "C", opts: { A: "兵士", B: "兵法", C: "戰爭", D: "兵器" } },
-  { id: 198, q: "「煙火必『素具』」指的是：", ans: "C", opts: { A: "指工具之意", B: "眾多之意", C: "平時預為準備", D: "兵器" } },
-  { id: 199, q: "「戰道」必勝指的是：", ans: "B", opts: { A: "瞭解作戰方法", B: "指戰場之狀況", C: "瞭解作戰地形", D: "戰勝的方法" } },
-  { id: 200, q: "孫子兵法中「廣狹」指的是：", ans: "B", opts: { A: "地形開闊", B: "戰場地形", C: "地形險要", D: "觀念" } }
-];
+const BANK = [{"id": 1, "cat": "《大學》", "q": "「己欲立而立人，己欲達而達人。」這是一種", "opts": {"A": "忠道", "B": "恕道", "C": "孝道", "D": "義理"}, "ans": "B"}, {"id": 2, "cat": "《大學》", "q": "「大學之道在「明」明德，第一個「明」字是", "opts": {"A": "動詞", "B": "名詞", "C": "形容詞", "D": "助詞"}, "ans": "A"}, {"id": 3, "cat": "《大學》", "q": "大學之道在明「明」德，第二個「明」字是", "opts": {"A": "動詞", "B": "名詞", "C": "形容詞", "D": "助詞"}, "ans": "C"}, {"id": 4, "cat": "《大學》", "q": "「大學之道，在明明德，在親民，在止於至善，「至善」意思是指", "opts": {"A": "善變", "B": "最善、最完美", "C": "和善", "D": "良善"}, "ans": "B"}, {"id": 5, "cat": "《大學》", "q": "「大學之道，「大學」一詞在古代有兩種含義：一是「」的意思；二是相對於小學而言的「大人之學」。", "opts": {"A": "博學", "B": "失學", "C": "學校", "D": "好學"}, "ans": "A"}, {"id": 6, "cat": "《大學》", "q": "「知止」而後有定；定而後能靜的「知止」意思是", "opts": {"A": "知道停止", "B": "停止不動", "C": "知道目標所在", "D": "暫時停止"}, "ans": "C"}, {"id": 7, "cat": "《大學》", "q": "知止而後有定的「定」意思是", "opts": {"A": "志向堅定", "B": "平定", "C": "確定", "D": "停止"}, "ans": "A"}, {"id": 8, "cat": "《大學》", "q": "靜而後能安的「安」意思是", "opts": {"A": "安心", "B": "平安", "C": "心神安定", "D": "安全"}, "ans": "C"}, {"id": 9, "cat": "《大學》", "q": "安而後能慮的「慮」意思是", "opts": {"A": "思考", "B": "過濾", "C": "顧慮", "D": "周慮"}, "ans": "A"}, {"id": 10, "cat": "《大學》", "q": "慮而後能得的「得」意思是", "opts": {"A": "得到", "B": "收穫", "C": "得意", "D": "知道"}, "ans": "B"}, {"id": 11, "cat": "《大學》", "q": "自天子以至於庶人，壹是皆以修身為本。「壹是」意思是", "opts": {"A": "一律", "B": "一定", "C": "不是", "D": "根本"}, "ans": "A"}, {"id": 12, "cat": "《大學》", "q": "自天子以至於庶人，壹是皆以修身為本。「本」意思是", "opts": {"A": "根本", "B": "本事", "C": "書本", "D": "目的"}, "ans": "A"}, {"id": 13, "cat": "《大學》", "q": "其本亂而末治者否矣，「末」意思是", "opts": {"A": "本末倒置", "B": "歲末", "C": "指枝末、枝節", "D": "結束"}, "ans": "C"}, {"id": 14, "cat": "《大學》", "q": "其所厚者薄，而其所薄者，未之有也，「厚者薄」意思是", "opts": {"A": "由厚變薄", "B": "該重視的不重視", "C": "仁厚", "D": "以薄為目的"}, "ans": "B"}, {"id": 15, "cat": "《大學》", "q": "其所厚者薄，而其所薄者，未之有也，「薄者厚」意思是", "opts": {"A": "不該重視的卻加以重視", "B": "由薄變厚", "C": "厚此薄彼", "D": "以厚為目的"}, "ans": "A"}, {"id": 16, "cat": "《大學》", "q": "《大學》經一章乃《大學》一篇綱要之所在。主旨在闡明由個人之「明明德」做起，發揮到「親民」，以達於至善之境地。所謂的「親民」，應是指：", "opts": {"A": "齊家、治國、平天下", "B": "格物、致知", "C": "誠意、正心、修身", "D": "正心、誠意、致知、格物"}, "ans": "A"}, {"id": 17, "cat": "《大學》", "q": "「君子不出家，而成教於國」。以下何者不是造成此種結果的原因？", "opts": {"A": "孝者，所以事君也", "B": "弟者，所以事長也", "C": "慈者，所以使眾也", "D": "信者，所以交友也"}, "ans": "D"}, {"id": 18, "cat": "《大學》", "q": "「知止而后有定，定而后能靜，靜而后能安，安而后能慮，慮而后能得」，這是指「止於至善」的：", "opts": {"A": "原因及結果", "B": "內在及表象", "C": "程序及功效", "D": "大綱及細則"}, "ans": "C"}, {"id": 19, "cat": "《大學》", "q": "「孝者，所以事君也；弟者，所以事長也；慈者，所以使眾也」，此句意謂：", "opts": {"A": "一言僨事、一人定國", "B": "齊家者必先修其身", "C": "治國之道在於先齊其家", "D": "平天下前必先治其國"}, "ans": "B"}, {"id": 20, "cat": "《大學》", "q": "「視而不見，聽而不聞，食而不知其味」，這是因為：", "opts": {"A": "心不在焉", "B": "正心修身", "C": "格物致知", "D": "有所忿懥"}, "ans": "A"}, {"id": 21, "cat": "《大學》", "q": "「君子不出家，而成教於國」，這句話的意思是：", "opts": {"A": "成德的人不出家門，也能把好的德風教化推廣到全國", "B": "君子不必出家為僧，就可以報效國家", "C": "成德者不必出門，在家講授經書就算盡忠了", "D": "君子不必出家為僧，就可雲遊四方、忘懷得失"}, "ans": "A"}, {"id": 22, "cat": "《大學》", "q": "「其本亂而末治者否矣」，這句話的意思是：", "opts": {"A": "修養己身，而欲國治家齊，是不可能的", "B": "國治家齊之後，方能修養己身", "C": "己身不修，則國不治家不齊，是不可能的", "D": "己身不修，而欲國治家齊，是不可能的"}, "ans": "D"}, {"id": 23, "cat": "《大學》", "q": "「自天子以至於庶人，壹是皆以修身為本。其本亂而末治者否矣；其所厚者薄，而其所薄者厚，未之有也。」其中「所厚者」與「所薄者」分別指的是", "opts": {"A": "齊家、治國、平天下／修身", "B": "修身／齊家、治國、平天下", "C": "明明德／親民、止於至善", "D": "親民、止於至善／明明德"}, "ans": "B"}, {"id": 24, "cat": "《大學》", "q": "〈康誥〉曰：『如保赤子。』心誠求之，雖不中，不遠矣」。這句話可以用來說明：", "opts": {"A": "以忠事君之理", "B": "以孝事親之理", "C": "以弟事長之理", "D": "以慈使眾之理"}, "ans": "D"}, {"id": 25, "cat": "《大學》", "q": "「其所令反其所好，而民不從」，意謂：", "opts": {"A": "在位者所發布的政令跟他本身的愛好相反，那麼人民便不會聽從", "B": "人民不能投其（在位者）所好", "C": "在位者所發布的政令跟他本身的愛好相近，那麼人民便不會聽從", "D": "人民違反政令，在位者就得反其道治理朝政"}, "ans": "A"}, {"id": 26, "cat": "《大學》", "q": "「人莫知其子之惡，莫知其苗之碩」，此句是在說明：", "opts": {"A": "心不正，不可以修其身", "B": "家不齊，不可以治其國", "C": "民不親，不可以止於至善", "D": "身不修，不可以齊其家"}, "ans": "D"}, {"id": 27, "cat": "《大學》", "q": "以下「」中的字，何者不是動詞？", "opts": {"A": "其所厚者「薄」，而其所薄者厚", "B": "大學之道，在「明」明德", "C": "藏乎身不「怒」", "D": "有所好「樂」，則不得其正"}, "ans": "C"}, {"id": 28, "cat": "《大學》", "q": "「知止而后有定，定而后能靜，靜而后能安，安而后能慮，慮而后能得」，其中「安而后能慮」一句的意思是：", "opts": {"A": "慮事要安靜，然後處境才能安全", "B": "安於目前的處境，然後才能慮事精詳", "C": "生於憂患，死於安樂", "D": "安於學問的追求，然後才能深思熟慮，得到答案"}, "ans": "B"}, {"id": 29, "cat": "《大學》", "q": "「大學之道，在明明德，在親民，在止於至善」。關於此句的敘述，以下何者有誤？", "opts": {"A": "上「明」字為動詞；下「明」字為名詞", "B": "「親民」即使民眾能日新又新，進步不已之意", "C": "「止於至善」意謂達到至善的境界", "D": "三者為《大學》之「三綱領」"}, "ans": "A"}, {"id": 30, "cat": "《大學》", "q": "《大學》八條目的實踐順序當以哪一項為樞紐？", "opts": {"A": "修身", "B": "平天下", "C": "格物", "D": "誠意"}, "ans": "A"}, {"id": 31, "cat": "《大學》", "q": "(甲)正心；(乙)治國；(丙)誠意；(丁)齊家；(戊)修身。上述五者應如何排列才合於《大學》「八目」由先而後的實踐順序？", "opts": {"A": "甲乙丙丁戊", "B": "乙丁戊甲丙", "C": "丙甲戊丁乙", "D": "丁戊丙乙甲"}, "ans": "C"}, {"id": 32, "cat": "《大學》", "q": "「天作孽，猶可違；自作孽，不可活。」意謂", "opts": {"A": "天意難違", "B": "無為而治", "C": "咎由自取", "D": "自求多福"}, "ans": "C"}, {"id": 33, "cat": "《大學》", "q": "「居之安，則資之深。」句中「資之深」意謂", "opts": {"A": "藉助的道理就比較深", "B": "藉助這道理來做事，便會深遠而無窮盡", "C": "學問能研究至深入的境界", "D": "所得到的資源很深厚"}, "ans": "B"}, {"id": 34, "cat": "《大學》", "q": "「堯、舜帥天下以仁，而民從之」的「帥」字的字義和下列何者相同。", "opts": {"A": "三軍可奪「帥」也，匹夫不可奪志也", "B": "子「帥」以正，孰敢不正", "C": "棄車保「帥」", "D": "朝以正班爵之義，「帥」長幼之序"}, "ans": "B"}, {"id": 35, "cat": "《大學》", "q": "下列選項「」中的字，何者字義與「人之其所親愛而辟焉」的「辟」字最接近", "opts": {"A": "君子周而不「比」", "B": "與其從「辟」人之士", "C": "所藏乎身不「怒」", "D": "雖不「中」，不遠矣"}, "ans": "A"}, {"id": 36, "cat": "《大學》", "q": "下列各句前後「」內的字，何者詞性前者為動詞，後者為名詞", "opts": {"A": "大學之道，在「明」「明」德", "B": "其家不可「教」，而能「教」人者", "C": "一家「仁」，一國興「仁」", "D": "「君」「君」、臣臣、父父、子子"}, "ans": "C"}, {"id": 37, "cat": "《大學》", "q": "下列各組「」內的字，前後意思相異的選項是", "opts": {"A": "無諸己，而后「非」諸人／苟或不然，人爭「非」之", "B": "意「誠」而后心正／公孫衍、張儀，豈不「誠」大丈夫哉", "C": "所厚者「薄」／厚古「薄」今", "D": "有所好「樂」，則不得其正／仁者「樂」山，智者樂水"}, "ans": "B"}, {"id": 38, "cat": "《中庸》", "q": "「天命之謂性」的「天命」指的是甚麼意思？", "opts": {"A": "上天安排的命運", "B": "天賦", "C": "聽命行事", "D": "自命不凡"}, "ans": "B"}, {"id": 39, "cat": "《中庸》", "q": "「君子之道費而隱」，這句話中的「費」意思是", "opts": {"A": "耗費", "B": "廣大", "C": "費力", "D": "浪費"}, "ans": "B"}, {"id": 40, "cat": "《中庸》", "q": "「君子之道費而隱」，這句話中的「隱」意思是", "opts": {"A": "隱藏", "B": "隱約", "C": "精微", "D": "隱匿"}, "ans": "C"}, {"id": 41, "cat": "《中庸》", "q": "致中和，天地位焉，萬物育焉。「致」指的是甚麼意思？", "opts": {"A": "致力", "B": "導致", "C": "達到", "D": "招致"}, "ans": "C"}, {"id": 42, "cat": "《中庸》", "q": "下列哪個選項和「仁者，人也；親親為大」的概念最為相近", "opts": {"A": "若使天下兼相愛，愛人若愛其身，猶有不孝者乎？視父兄與君若其身，惡施不孝？猶有不慈者乎", "B": "君子之於物也，愛之而弗仁；於民也，仁之而弗親。親親而仁民，仁民而愛物", "C": "今小為非，則知而非之。大為非攻國，則不知非，從而譽之，謂之義。此可謂知義與不義之辯乎", "D": "天地不仁，以萬物為芻狗。聖人不仁，以百姓為芻狗"}, "ans": "B"}, {"id": 43, "cat": "《中庸》", "q": "故君子語大，天下莫能載焉；語小，天下莫能破焉。「破」的意思是", "opts": {"A": "分開", "B": "破洞", "C": "破裂", "D": "攻破"}, "ans": "A"}, {"id": 44, "cat": "《中庸》", "q": "天命之謂性，率性之謂道，脩道之謂教。其中「性」的意義為何？", "opts": {"A": "子貢", "B": "理", "C": "廉", "D": "恥"}, "ans": "A"}, {"id": 45, "cat": "《中庸》", "q": "天命之謂性，率性之謂道，脩道之謂教。其中「天命」的意義為何？", "opts": {"A": "天賦", "B": "年齡", "C": "遺傳", "D": "傳承"}, "ans": "A"}, {"id": 46, "cat": "《中庸》", "q": "子曰：「回之為人也，擇乎中庸，得一善，則拳拳服膺而弗失之矣。」這裡的「回」是指孔子的哪一位學生？", "opts": {"A": "子貢", "B": "顏淵", "C": "子我", "D": "子路"}, "ans": "B"}, {"id": 47, "cat": "《中庸》", "q": "子曰：「天下國家可均也，爵祿可辭也，白刃可蹈也，中庸不可能也。」其中「爵祿」的意義為何？", "opts": {"A": "祭祀用品", "B": "酒杯", "C": "官爵俸祿", "D": "天下人民"}, "ans": "C"}, {"id": 48, "cat": "《中庸》", "q": "「喜怒哀樂之未發，謂之中；發而皆中節，謂之「」。」空格中應填入何字？", "opts": {"A": "和", "B": "合", "C": "禾", "D": "劾"}, "ans": "A"}, {"id": 49, "cat": "《中庸》", "q": "子曰：「天下國家可均也，爵祿可辭也，白刃可蹈也，中庸不可能也。」其中「白刃」的意義為何？", "opts": {"A": "祭祀用品", "B": "酒杯", "C": "官爵俸祿", "D": "天下人民"}, "ans": "C"}, {"id": 50, "cat": "《中庸》", "q": "「君子之道，辟如行遠必自邇，辟如登高必自卑。」其中「邇」與「卑」分指為何？", "opts": {"A": "耳、杯", "B": "近、低", "C": "遠、高", "D": "長、短"}, "ans": "B"}, {"id": 51, "cat": "《中庸》", "q": "詩曰：「妻子好合，如鼓瑟琴；兄弟既翕，和樂且耽；宜爾室家；樂爾妻帑。」其中的「兄弟既翕」指兄弟關係如何？", "opts": {"A": "緊張", "B": "不睦", "C": "冷漠", "D": "融洽"}, "ans": "D"}, {"id": 52, "cat": "《中庸》", "q": "詩曰：「妻子好合，如鼓瑟琴；兄弟既翕，和樂且耽；宜爾室家；樂爾妻帑。」其中的「帑」是指？", "opts": {"A": "子孫", "B": "朋友", "C": "岳父", "D": "舅舅"}, "ans": "A"}, {"id": 53, "cat": "《中庸》", "q": "子曰：「好學近乎知，力行近乎『』，知恥近乎勇。」『』應填入", "opts": {"A": "忠", "B": "義", "C": "仁", "D": "智"}, "ans": "C"}, {"id": 54, "cat": "《中庸》", "q": "凡為天下國家有九經，曰：脩身也，尊賢也，親親也，敬大臣也，體群臣也，子庶民也，來百工也，柔遠人也等共九項準則。上列還缺少一項為何？", "opts": {"A": "懷天子", "B": "懷諸侯", "C": "懷師尊", "D": "懷人民"}, "ans": "B"}, {"id": 55, "cat": "《中庸》", "q": "天命之謂性，率性之謂道，修道之謂「」，空格中應填入何字？", "opts": {"A": "較", "B": "醮", "C": "教", "D": "覺"}, "ans": "C"}, {"id": 56, "cat": "《中庸》", "q": "子曰：「舜其大知也與！舜好問而好察邇言，隱惡而揚善，執其兩端，用其中於民。其斯以為舜乎！」、「邇」的意思是？", "opts": {"A": "低", "B": "高", "C": "遠", "D": "近"}, "ans": "D"}, {"id": 57, "cat": "《中庸》", "q": "子曰：「鬼神之為德，其盛矣乎！視之而弗見，聽之而弗聞，體物而不可遺。」孔子藉對鬼神的論述說明什麼道理？", "opts": {"A": "鬼神無所不在", "B": "要敬重鬼神", "C": "鬼神為無稽之談", "D": "道無所不在"}, "ans": "D"}, {"id": 58, "cat": "《中庸》", "q": "子曰：「舜其大孝也與！德為聖人，尊為天子，富有四海之內。宗廟饗之，子孫保之。」此段文字在說明哪一位孝順的天子？", "opts": {"A": "堯帝", "B": "舜帝", "C": "顓頊", "D": "黃帝"}, "ans": "B"}, {"id": 59, "cat": "《中庸》", "q": "詩曰：「嘉樂君子，憲憲令德！宜民宜人；受祿于天；保佑命之，自天申之！」這裡的「憲憲」是指？", "opts": {"A": "顯著", "B": "法規", "C": "道理", "D": "德性"}, "ans": "A"}, {"id": 60, "cat": "《中庸》", "q": "哀公問政。子曰：「文武之政，布在方策。其人存，則其政舉；其人亡，則其政息。」孔子舉了哪兩位君主為例？", "opts": {"A": "漢文帝、漢武帝", "B": "周文王、周武王", "C": "唐太宗、武則天", "D": "秦始皇、秦二世"}, "ans": "B"}, {"id": 61, "cat": "《中庸》", "q": "「天下之達道五」，指天下人共有的倫常關係有五項，下列何者為非", "opts": {"A": "君臣", "B": "父子", "C": "夫婦", "D": "師生"}, "ans": "D"}, {"id": 62, "cat": "《中庸》", "q": "君子中庸，小人反中庸。君子之中庸也，君子而時中；小人之反中庸也，小人而無「」也。空格中應填入", "opts": {"A": "天命", "B": "中和", "C": "忌憚", "D": "率性"}, "ans": "C"}, {"id": 63, "cat": "《中庸》", "q": "「愚而好自「」，賤而好自「」，生乎今之世反古之道。如此者，災及其身者也。」空格中應填入何字？", "opts": {"A": "專，用", "B": "用，專", "C": "喜，卑", "D": "樂，怒"}, "ans": "B"}, {"id": 64, "cat": "《中庸》", "q": "「君子之道，辟如行遠，必自「」；辟如登高，必自「」。」空格中應填入何字？", "opts": {"A": "邇，卑", "B": "卑，邇", "C": "爾，低", "D": "喜，弊"}, "ans": "A"}, {"id": 65, "cat": "《中庸》", "q": "子曰：「回之為人也，擇乎中庸，得一善，則拳拳服膺而弗失之矣。」「拳拳服膺」意思是", "opts": {"A": "牢牢的放在心上", "B": "緊緊的握拳", "C": "服從", "D": "以上皆非"}, "ans": "A"}, {"id": 66, "cat": "《中庸》", "q": "在上位，不陵下；在下位，不援上。當中的「陵」意思是", "opts": {"A": "欺侮", "B": "墳墓", "C": "丘陵", "D": "超越"}, "ans": "A"}, {"id": 67, "cat": "《中庸》", "q": "致中和，天地位焉，萬物「」焉。空格應填入", "opts": {"A": "育", "B": "玉", "C": "欲", "D": "遇"}, "ans": "A"}, {"id": 68, "cat": "《中庸》", "q": "「仲尼祖述堯舜，憲章文武，上律天時，下襲水土。」這句中的「祖述」意思是", "opts": {"A": "祖先", "B": "敘述", "C": "效法", "D": "記述"}, "ans": "C"}, {"id": 69, "cat": "《中庸》", "q": "「仲尼祖述堯舜，憲章文武，上律天時，下襲水土。」這句中的「憲章」意思是", "opts": {"A": "遵從", "B": "法令", "C": "篇章", "D": "以上皆非"}, "ans": "A"}, {"id": 70, "cat": "《中庸》", "q": "「莫見乎隱，莫顯乎微。故君子慎其獨也。」「見」的意思是？", "opts": {"A": "顯現", "B": "見識", "C": "淺見", "D": "見賢思齊"}, "ans": "A"}, {"id": 71, "cat": "《中庸》", "q": "喜怒哀樂之未發，謂之中；發而皆中節，謂之和。「節」指的是甚麼意思？", "opts": {"A": "節度法度", "B": "志節", "C": "節日", "D": "節制"}, "ans": "A"}, {"id": 72, "cat": "《中庸》", "q": "君子素其位而行，不願乎其外。這句話中的「素」意思是", "opts": {"A": "現在", "B": "壽", "C": "白色", "D": "事物的本質"}, "ans": "A"}, {"id": 73, "cat": "《中庸》", "q": "在上位，不陵下，在下位，不援上。當中的「援」意思是", "opts": {"A": "援助", "B": "引用", "C": "攀援", "D": "支援"}, "ans": "C"}, {"id": 74, "cat": "《中庸》", "q": "「辟如大地之無不持載，無不覆幬。」當中的「覆幬」意思是", "opts": {"A": "覆蓋", "B": "翻覆", "C": "答覆", "D": "覆議"}, "ans": "A"}, {"id": 75, "cat": "《中庸》", "q": "「辟如大地之無不持載，無不覆幬。」「幬」與哪個字的讀音相同？", "opts": {"A": "道", "B": "質樸無華", "C": "巾", "D": "島"}, "ans": "D"}, {"id": 76, "cat": "《中庸》", "q": "辟如四時之錯行，如日月之代明。當中的「代明」意思是", "opts": {"A": "代替", "B": "循環變化", "C": "交錯運行", "D": "代勞"}, "ans": "B"}, {"id": 77, "cat": "《中庸》", "q": "萬物並育而不「」，道並行而不「」。小德川流，大德敦化。此天地之所以為大也！空格應填入", "opts": {"A": "相害，相悖", "B": "相悖，相害", "C": "雜亂，交錯", "D": "覆蓋，交疊"}, "ans": "A"}, {"id": 78, "cat": "《中庸》", "q": "「遠之則有「」，近之則不「」。」空格應填入", "opts": {"A": "妄，惡", "B": "惡，妄", "C": "厭，望", "D": "望，厭"}, "ans": "D"}, {"id": 79, "cat": "《中庸》", "q": "大哉聖人之道！「」乎！發育萬物，峻極於天。「」大哉！空格應填入", "opts": {"A": "洋洋，優優", "B": "優優，洋洋", "C": "陽陽，悠悠", "D": "悠悠，陽陽"}, "ans": "A"}, {"id": 80, "cat": "《中庸》", "q": "故天之生物，必因其材而篤焉。「材」指的是甚麼意思", "opts": {"A": "資質", "B": "材料", "C": "題材", "D": "以上皆非"}, "ans": "A"}, {"id": 81, "cat": "《中庸》", "q": "子曰：「中庸其至矣乎！民鮮能久矣！」，這句中的「鮮」是甚麼意思？", "opts": {"A": "少", "B": "鮮豔", "C": "新奇", "D": "美好"}, "ans": "A"}, {"id": 82, "cat": "《中庸》", "q": "天命之謂性，率性之謂道，「率」指的是甚麼意思", "opts": {"A": "輕率", "B": "遵循", "C": "坦率", "D": "率領"}, "ans": "B"}, {"id": 83, "cat": "《中庸》", "q": "「故天之生物，必因其材而篤焉。」「篤」指的是甚麼意思", "opts": {"A": "篤實", "B": "篤定", "C": "篤學", "D": "厚待"}, "ans": "D"}, {"id": 84, "cat": "《中庸》", "q": "上不怨天，下不尤人。「尤」指的是甚麼意思", "opts": {"A": "抱怨", "B": "特別", "C": "怪罪", "D": "過失"}, "ans": "C"}, {"id": 85, "cat": "《孟子》", "q": "「自反而不縮，雖褐寬博，吾不惴焉？」句中「自反而不縮」意謂", "opts": {"A": "自我反省，一點也不畏縮", "B": "自己反省，確實是義理正直", "C": "自我反省而覺得理不直", "D": "自我反省，沒有不對"}, "ans": "C"}, {"id": 86, "cat": "《孟子》", "q": "「如今這樣年成，兒子不怕爹娘，百姓不怕官府的時候，虧你□□□□地坐在監裡。」缺空的成語是", "opts": {"A": "相習成風", "B": "移風易俗", "C": "粉飾太平", "D": "心悅誠服"}, "ans": "D"}, {"id": 87, "cat": "《孟子》", "q": "孟子所謂的「四端」乃指", "opts": {"A": "孝悌忠信", "B": "仁義禮智", "C": "手足四肢", "D": "禮義廉恥"}, "ans": "B"}, {"id": 88, "cat": "《孟子》", "q": "「男女授受不親」是指", "opts": {"A": "男女之間不親手遞接東西", "B": "男女之間不做親密動作", "C": "兩性平等", "D": "每月定時幫助他人"}, "ans": "A"}, {"id": 89, "cat": "《孟子》", "q": "「天下溺，援之以道」句中「援之以道」是指", "opts": {"A": "以王道政治來拯救天下人民", "B": "接受他人援助", "C": "好男不吃眼前虧", "D": "聚集眾人來幫助窮苦人家"}, "ans": "A"}, {"id": 90, "cat": "《孟子》", "q": "「若於齊，則未有處也；無處而餽之，是貨之也。」意謂在齊國時", "opts": {"A": "尚未出仕，而以貨財取我，是以我為奇貨可居也", "B": "出處未定，而以財貨餽我，是濟我窮困也", "C": "於義未有所處，而以財貨取我，是欲使懷惠", "D": "天地之廣大，無需財貨，決心歸隱"}, "ans": "C"}, {"id": 91, "cat": "《孟子》", "q": "「天之方蹶，無然泄泄」是指", "opts": {"A": "上天的旨意，不是我們一般可以想像的", "B": "上天正要顛覆改變，不要喋喋多言", "C": "大自然的變化，不是我們可以控制的", "D": "是沒有人可以忤逆的"}, "ans": "B"}, {"id": 92, "cat": "《孟子》", "q": "「天下溺，援之以道」句中的「道」指的是", "opts": {"A": "行天下之正道", "B": "生存之道", "C": "求學的方法", "D": "王道政治"}, "ans": "D"}, {"id": 93, "cat": "《孟子》", "q": "下列何者不在「五音」之中", "opts": {"A": "廷", "B": "宮", "C": "角", "D": "羽"}, "ans": "A"}, {"id": 94, "cat": "《孟子》", "q": "「小子聽之，清斯濯纓，濁斯濯足矣，自取之也。」此句為何人所說？", "opts": {"A": "孟子", "B": "老子", "C": "墨子", "D": "孔子"}, "ans": "D"}, {"id": 95, "cat": "《孟子》", "q": "「今之欲王者，猶七年之病，求三年之艾也，苟為不畜，終身不得。」句中「猶七年之病，求三年之艾」意謂？", "opts": {"A": "求仁心切", "B": "好高騖遠", "C": "求才若渴", "D": "及時圖之，或猶可及"}, "ans": "D"}, {"id": 96, "cat": "《孟子》", "q": "下列注音，何者為是？", "opts": {"A": "雖欲無「」也：音ㄓㄢˋ", "B": "「王」：音ㄨㄤˋ", "C": "苟為不「畜」：音ㄨˋ", "D": "「獺」也：音ㄌㄞˋ"}, "ans": "B"}, {"id": 97, "cat": "《孟子》", "q": "孟子示人「君子深造之以道，欲其自得之也。」的目的，在戒人在學習上不可", "opts": {"A": "暴飲暴食", "B": "囫圇吞棗", "C": "旁門左道", "D": "有頭無尾"}, "ans": "B"}, {"id": 98, "cat": "《孟子》", "q": "「居之安，則資之深。」意謂", "opts": {"A": "心安才能理得", "B": "學固才廣用", "C": "有土斯有財", "D": "取之不禁，用之不竭"}, "ans": "B"}, {"id": 99, "cat": "《孟子》", "q": "「資之深，則取之左右逢其原。」句中的「左右逢其原」意謂", "opts": {"A": "應用所學，得心應手", "B": "交際廣闊，無往不利", "C": "資源豐富，享受不絕", "D": "資質聰敏，得天獨厚"}, "ans": "A"}, {"id": 100, "cat": "《孟子》", "q": "「七八月之閒雨集，溝澮皆盈，其涸也，可立而待也。」句中「可立而待也」言", "opts": {"A": "立之久", "B": "待之急", "C": "心之躁", "D": "時之短"}, "ans": "D"}, {"id": 101, "cat": "《孟子》", "q": "「七八月之閒雨集，溝澮皆盈，其涸也，可立而待也。」是勉人學習當", "opts": {"A": "有耐心", "B": "有恆心", "C": "有根本", "D": "有目標"}, "ans": "C"}, {"id": 102, "cat": "《孟子》", "q": "「七八月之閒雨集，溝澮皆盈。」句中「溝澮皆盈」是形容", "opts": {"A": "水溢池滿", "B": "水落石出", "C": "水到渠成", "D": "水陸雜陳"}, "ans": "A"}, {"id": 103, "cat": "《孟子》", "q": "「君之視臣如手足，則臣視君如腹心。」這樣的君臣對待是", "opts": {"A": "以牙還牙", "B": "肝膽相照", "C": "口蜜腹劍", "D": "各取所需"}, "ans": "B"}, {"id": 104, "cat": "《孟子》", "q": "孟子認為君子之異於人者在", "opts": {"A": "其存心", "B": "其天賦", "C": "其出身", "D": "其努力"}, "ans": "A"}, {"id": 105, "cat": "《孟子》", "q": "「君子曰：『此亦妄人也已矣！如此，則與禽獸奚擇哉？』」表示", "opts": {"A": "妄人比禽獸不如", "B": "不仁不禮之人無需與之計較", "C": "無禮之人與禽獸有何分別", "D": "禽獸與妄作之人無從選擇"}, "ans": "C"}, {"id": 106, "cat": "《孟子》", "q": "「君子曰：『此亦妄人也已矣！如此，則與禽獸奚擇哉？』」中的「妄人」指", "opts": {"A": "言行荒唐之人", "B": "狂妄無知，知錯能改，卻不斷犯過之人", "C": "妄加猜疑，心猿意馬之人", "D": "行事乖離，意志不堅之人"}, "ans": "A"}, {"id": 107, "cat": "《孟子》", "q": "「君之視臣如手足，則臣視君如腹心，君之視臣如犬馬，則臣視君如國人。」中的「視」指", "opts": {"A": "看見", "B": "視力", "C": "對待", "D": "觀察"}, "ans": "C"}, {"id": 108, "cat": "《孟子》", "q": "「禹思天下有溺者，由己溺之也」，句中「由」字可以換為", "opts": {"A": "猶", "B": "尤", "C": "猷", "D": "疣"}, "ans": "A"}, {"id": 109, "cat": "《孟子》", "q": "「禮，為舊君有服。」說明依據儀禮喪服故", "opts": {"A": "君臣喪服各有規定，不可躐等", "B": "臣民當為亡國的國君服喪", "C": "全國臣民，要為國君服喪三年", "D": "離職的臣子，為舊君服三月喪"}, "ans": "D"}, {"id": 110, "cat": "《孟子》", "q": "「其良人出，則必饜酒肉而後反。」意謂", "opts": {"A": "良人必買酒菜回家", "B": "遇良辰吉日出門必吃飽喝足而返", "C": "其夫出門，必飽餐而回", "D": "與夫出門，必能有所得歸"}, "ans": "C"}, {"id": 111, "cat": "《孟子》", "q": "「中也養不中，才也養不才。」意謂", "opts": {"A": "人人樂於教育英才", "B": "賢父兄包容並幫助不才子弟", "C": "博施濟眾，天下心歸安", "D": "者亦有才德"}, "ans": "B"}, {"id": 112, "cat": "《孟子》", "q": "孟子曰：「禹、稷、顏回同道。」理由是", "opts": {"A": "進則救民，退而修己，同垂德化於後世", "B": "禹治水，稷教民稼穡，顏回居陋巷，同守勤儉之道", "C": "禹稷教化天下，顏回其心三月不違仁", "D": "國有道，不變塞焉，國無道，至死不變，其心剛強不屈"}, "ans": "A"}, {"id": 113, "cat": "《孟子》", "q": "孟子說：「君子有終身之憂」，所「憂」者為何？", "opts": {"A": "人以橫逆待我", "B": "德之不脩，學之不講，聞義不能徙，不善不能改", "C": "中也棄不中，才也棄不才", "D": "憂不若虞舜"}, "ans": "D"}, {"id": 114, "cat": "《孟子》", "q": "下列何者不符合孟子對「為學」的觀點？", "opts": {"A": "深造之以道", "B": "原泉混混，不舍晝夜", "C": "聲聞過情", "D": "盈科而後進"}, "ans": "C"}, {"id": 115, "cat": "《孟子》", "q": "孟子讚美禹、稷、顏回同道，下列何者為非？", "opts": {"A": "天下有溺者，由己溺之", "B": "天下有飢者，由己飢之", "C": "安貧樂道", "D": "非其君不事，非其民不使"}, "ans": "D"}, {"id": 116, "cat": "《孟子》", "q": "下列各項「」中的字義，兩兩相同者為何？", "opts": {"A": "盈科而後進，「放」乎四海／學問之道無他，求其「放」心而已矣", "B": "患有所不「辟」也／豈若從「辟」世之士哉", "C": "行「拂」亂其所為／入則無法家「拂」士", "D": "「鈞」是人也，或為大人，或為小人／今日舉百「鈞」，則為有力人矣"}, "ans": "B"}, {"id": 117, "cat": "《孟子》", "q": "「殀壽不貳，修身以俟之，所以立命也。」說明", "opts": {"A": "不論窮通，皆以修身為本", "B": "修身可以延長壽避夭折", "C": "順應命運，生死不二心", "D": "命裡註定，萬般不由人"}, "ans": "A"}, {"id": 118, "cat": "《孟子》", "q": "「中天下而立，定四海之民，君子樂之，所性不存焉。」句中「中天下而立」意謂", "opts": {"A": "聲名如日中天", "B": "居王位行大道", "C": "行中庸之道", "D": "立身於中原"}, "ans": "B"}, {"id": 119, "cat": "《孟子》", "q": "孟子曾論及「不仁之患」，以下何者是他論旨的起點", "opts": {"A": "志士仁人，無求生以害仁，有殺身以成仁", "B": "三代之得天下也以仁，其失天下也以不仁", "C": "仁則榮，不仁則辱；今惡辱而居不仁，是猶惡溼而居下也", "D": "仁不可為眾也"}, "ans": "C"}, {"id": 120, "cat": "《孟子》", "q": "「故觀於海者難為水，遊於聖人之門者難為言。」是因為", "opts": {"A": "眼高手低", "B": "心高氣傲", "C": "百聞不如一見", "D": "所見甚大"}, "ans": "D"}, {"id": 121, "cat": "《孟子》", "q": "「遊於聖人之門者難為言」喻", "opts": {"A": "所見既大，則其餘不觀", "B": "見異思遷，為聖人之徒所不取", "C": "旁門左道者無法與聖人之門同為主流", "D": "眼光遠大者不輕易與人論斷事理"}, "ans": "A"}, {"id": 122, "cat": "《孟子》", "q": "「日月有明，容光必照焉。」說明日月光明的本體", "opts": {"A": "相互爭輝", "B": "剛健不已", "C": "有容乃大", "D": "無遠弗屆"}, "ans": "D"}, {"id": 123, "cat": "《孟子》", "q": "「日月有明，容光必照焉。」句中「容光必照焉」意謂", "opts": {"A": "凡容光之鏡，必能反照日月", "B": "凡容光之隙，無所不照", "C": "凡採光之處，必得日月", "D": "凡如日月之明者，必如光之耀眼"}, "ans": "B"}, {"id": 124, "cat": "《孟子》", "q": "「流水之為物也，不盈科不行。」說明為學", "opts": {"A": "當盈科而後進", "B": "不登高山不知天下之大", "C": "如人飲水，冷暖自知", "D": "如水有本，方能精進不已"}, "ans": "A"}, {"id": 125, "cat": "《孟子》", "q": "「掘井九軔而不及泉，猶為棄井也。」意近於", "opts": {"A": "功不唐捐", "B": "緣木求魚", "C": "功虧一簣", "D": "鍥而不捨"}, "ans": "C"}, {"id": 126, "cat": "《孟子》", "q": "「居仁由義，大人之事備矣。」句中「大人之事」指", "opts": {"A": "公卿大人治理天下之事", "B": "束帶立朝外交之事", "C": "治賦率軍稅務之事", "D": "成年齊家立業之事"}, "ans": "A"}, {"id": 127, "cat": "《孟子》", "q": "「萬物皆備於我，反身而□，樂莫大焉。」缺空應填", "opts": {"A": "仁", "B": "恕", "C": "誠", "D": "義"}, "ans": "C"}, {"id": 128, "cat": "《孟子》", "q": "「君子有三樂」下列何者不包含在其中？", "opts": {"A": "得天下英才而教育之", "B": "王天下", "C": "父母俱存，兄弟無故", "D": "仰不愧於天，俯不怍於地"}, "ans": "B"}, {"id": 129, "cat": "《孟子》", "q": "君子用來教育學生的方法有五，其中何者為以君子自己的德範或嘉言學說，感化影響未及時受教之人？", "opts": {"A": "有如時雨化之", "B": "有成德者", "C": "有達財者", "D": "有私淑艾者"}, "ans": "D"}, {"id": 130, "cat": "《孟子》", "q": "孟子曰：「君子有三樂，而王天下不與存焉。」句中的「與」字之義是", "opts": {"A": "存在", "B": "參與", "C": "贊成", "D": "同時"}, "ans": "B"}, {"id": 131, "cat": "《論語》", "q": "「為政以德，譬如北辰，居其所，而眾星拱之。」意近於", "opts": {"A": "鳴琴垂拱，不言而化", "B": "恭己正南面而王", "C": "束帶立於朝，可使與賓客言", "D": "舉直錯諸枉，則民服"}, "ans": "B"}, {"id": 132, "cat": "《論語》", "q": "「使民敬忠以勸」意謂為政者", "opts": {"A": "使喚百姓時應該恭敬誠懇而且多鼓勵", "B": "多勸勉百姓的臣子去勸導百姓向善", "C": "讓恭敬忠心做到恭敬忠誠", "D": "教導人民對上恭敬忠心，又能互相勸勉向善"}, "ans": "D"}, {"id": 133, "cat": "《論語》", "q": "「道之以政，齊之以刑，民免而無恥」意近於", "opts": {"A": "雖董之以嚴刑，震之以威怒，終苟免而不懷仁", "B": "毀仁惡士，苟且近於刑", "C": "若無恆產，則無恆心；若無恆心，放辟邪侈無不為矣", "D": "刑罰不中，則民無所措手足"}, "ans": "A"}, {"id": 134, "cat": "《論語》", "q": "「先行其言而後從之」、「其言之不作，則為之也難」、「古者言之不出，恥躬之不逮也」數語，足見孔子殷殷勉人", "opts": {"A": "當知辯才無礙的重要", "B": "敏於事而慎於言", "C": "當悟知易行難的道理", "D": "多聽從他人意見，切勿剛愎自用"}, "ans": "B"}, {"id": 135, "cat": "《論語》", "q": "(甲)學而不思則罔，思而不學則殆(乙)吾嘗終日不食，終夜不寢，以思，無益，不如學也(丙)吾嘗終日而思矣，不如須臾之所學也。以上三段文字對學與思的看法，下列哪一個選項不妥當？", "opts": {"A": "甲強調學思並重", "B": "乙丙強調空想無益，不如實際學習", "C": "學而不思則「罔」，「罔」字意為「欺罔不實在」", "D": "丙不如「須臾」之所學，「須臾」意為片刻、短暫"}, "ans": "C"}, {"id": 136, "cat": "《論語》", "q": "(甲)吾十「有」五而志於學(乙)「有」酒食先生饌(丙)「有」美玉於斯，韞匵而藏諸(丁)爾來二十「有」一年矣(戊)「有」清一朝，外患頻仍，國勢漸衰。以上各句中的「有」字之意義，下列哪一項正確？", "opts": {"A": "甲丁同", "B": "丁戊同", "C": "乙丙丁同", "D": "甲戊同"}, "ans": "A"}, {"id": 137, "cat": "《論語》", "q": "(甲)不惑(乙)耳順(丙)知天命(丁)而立(戊)從心所欲，不踰矩。孔子自述修行為學的進程，依序是", "opts": {"A": "甲丁乙丙戊", "B": "丁甲丙乙戊", "C": "乙戊丙丁甲", "D": "丁乙甲戊丙"}, "ans": "B"}, {"id": 138, "cat": "《論語》", "q": "下列各組字音完全相同的有", "opts": {"A": "美「饌」／「撰」寫／「巽」與之言", "B": "「怠」惰／「迨」及／危「殆」", "C": "「啜」泣／「輟」學／「拾」", "D": "教「誨」／「悔」悟／「晦」暗"}, "ans": "C"}, {"id": 139, "cat": "《論語》", "q": "「為政以德，譬如北辰，居其所，而眾星共之。」意謂以德治國，將", "opts": {"A": "符合天命", "B": "可得民心", "C": "民生富樂", "D": "可收速效"}, "ans": "B"}, {"id": 140, "cat": "《論語》", "q": "「道之以政，齊之以刑，民免而無恥。」意謂", "opts": {"A": "政刑不是治民的根本", "B": "逃避政刑的人民是無恥的", "C": "以政刑治民，人民將免於無恥", "D": "嚴政酷刑可以使人民免於陷入恥辱"}, "ans": "A"}, {"id": 141, "cat": "《論語》", "q": "「有恥且格」的「格」字，意同於", "opts": {"A": "「格」殺勿論", "B": "近體詩有一定的「格」律", "C": "「格」心之非", "D": "人「格」高潔"}, "ans": "C"}, {"id": 142, "cat": "《論語》", "q": "下列有關年齡的代稱，何者錯誤？", "opts": {"A": "志學之年：十五歲", "B": "而立之年：三十歲", "C": "不惑之年：四十歲", "D": "耳順之年：五十歲"}, "ans": "D"}, {"id": 143, "cat": "《論語》", "q": "「先行其言，而後從之。」意謂", "opts": {"A": "先照別人的話做，然後才問原因", "B": "先奉行輿論，而後從長計議", "C": "先實踐自己諾言，而後聽從別人意見", "D": "先做後說，不要空談"}, "ans": "D"}, {"id": 144, "cat": "《論語》", "q": "孔子應答孟懿子、孟武伯、子游、子夏等人之問孝，論述重點各異，這可以看出孔子的", "opts": {"A": "擇善固執", "B": "著重啟發", "C": "舉一反三", "D": "因材施教"}, "ans": "D"}, {"id": 145, "cat": "《論語》", "q": "子曰：「由！誨女知之乎！知之為知之，不知為不知，是知也。」此章孔子在強調何者的重要性", "opts": {"A": "真誠", "B": "力行", "C": "學問", "D": "教育"}, "ans": "A"}, {"id": 146, "cat": "《論語》", "q": "諸葛亮出師表：「親賢臣，遠小人，此先漢之所以興隆也；親小人，遠賢臣，此後漢之所以傾頹也。」其意旨與下列何句可相互佐證？", "opts": {"A": "道之以德，齊之以禮，有恥且格", "B": "為政以德，譬如北辰，居其所，而眾星共之", "C": "舉直錯諸枉，則民服；舉枉錯諸直，則民不服", "D": "臨之以莊，則敬；孝慈，則忠；舉善而教不能，則勸"}, "ans": "C"}, {"id": 147, "cat": "《論語》", "q": "「有事，弟子服其勞。」句中「弟子」一詞義同於下列何者？", "opts": {"A": "「弟子」出則孝，入則弟", "B": "「弟子」好學", "C": "師不必賢於「弟子」", "D": "「弟子」侍孔子坐"}, "ans": "A"}, {"id": 148, "cat": "《論語》", "q": "子夏問孝。子曰：「色難。」孔子意謂孝親要", "opts": {"A": "和顏悅色去奉事", "B": "注意父母的臉色", "C": "照顧其身體健康", "D": "使父母喜形於色"}, "ans": "A"}, {"id": 149, "cat": "《論語》", "q": "子曰：「視其所以，觀其所由，察其所安。」這是在教導我們", "opts": {"A": "處事之方", "B": "治學之道", "C": "修德之訣", "D": "觀人之法"}, "ans": "D"}, {"id": 150, "cat": "《論語》", "q": "下列通同字，何者錯誤？", "opts": {"A": "眾星「共」之：拱", "B": "吾十「有」五而志於學：又", "C": "「道」之以政：導", "D": "學而不思則「罔」：惘"}, "ans": "D"}, {"id": 151, "cat": "《論語》", "q": "下列讀音，何者正確？", "opts": {"A": "「諡」號：ㄕˋ", "B": "人焉「廋」哉：ㄙㄡ", "C": "舉枉「錯」諸直：挫", "D": "有酒食，先生「饌」：ㄓㄨㄢˋ"}, "ans": "A"}, {"id": 152, "cat": "《論語》", "q": "「曾是以為孝乎」的「曾」字，與下列哪一句的「曾」字意義相近？", "opts": {"A": "自其變者而觀之，天地「曾」不能以一瞬（前赤壁賦）", "B": "「曾」益其所不能（孟子告子篇）", "C": "「曾」經滄海難為水（元稹詩）", "D": "臨長流，望「曾」城（陶淵明遊斜川詩序）"}, "ans": "B"}, {"id": 153, "cat": "《論語》", "q": "下列「」中的字義，何者兩兩相同？", "opts": {"A": "不拘於「時」／學而「時」習之", "B": "故山殊可「過」／著論準「過」秦", "C": "上「以」無隱／卒「以」此死東市", "D": "歲得帛千匹，亦「足」富樂／士志於道，而恥惡衣惡食者，未「足」與議也"}, "ans": "C"}, {"id": 154, "cat": "《論語》", "q": "下列文句中，成語使用完全正確的選項是", "opts": {"A": "現今社會流行犬馬之養，飼養寵物大行其道", "B": "動物園中的無尾熊，一見到尤加利樹，就立刻行將就木，準備飽餐一頓", "C": "老高不務正業，行搶為生，兒子又克紹箕裘，擄人勒贖，終至父子同時鋃鐺下獄", "D": "緋聞纏身的影星，提起自己的拍片計畫，說得頭頭是道，一詢及緋聞事件，立刻閃爍其詞，顯得諱莫如深"}, "ans": "D"}, {"id": 155, "cat": "《論語》", "q": "禮記祭義篇：「孝子之有深愛者，必有和氣；有和氣者，必有愉色；有愉色者，必有婉容。」這一段文字的主旨，與下列哪一項相近？", "opts": {"A": "孔子答子夏問孝，強調要能和顏悅色，承歡膝下", "B": "孔子答子游問孝：「今之孝者，是謂能養。」", "C": "孔子答孟武伯問孝，子女要多觀察父母氣色，了解其健康狀況", "D": "孔子教人，為人子女應該知道父母的年齡，並表示高興"}, "ans": "A"}, {"id": 156, "cat": "《論語》", "q": "下列敘述，何者正確？", "opts": {"A": "「察其所安」：觀察他安的是什麼心，動機是什麼", "B": "「觀其所由」：觀察他和哪些人共事", "C": "「視其所以」：看他所做的事、行為表現", "D": "「人焉廋哉」：這個人怎會心安理得呢"}, "ans": "C"}, {"id": 157, "cat": "《論語》", "q": "「君子不器」意謂君子", "opts": {"A": "待人大方不吝嗇", "B": "做事靈活，知所權變", "C": "遇事不專斷", "D": "不限於一才一藝"}, "ans": "D"}, {"id": 158, "cat": "《論語》", "q": "孔子答子貢問君子，說道：「先行其言而後從之。」孔子旨在說明君子做事的態度要", "opts": {"A": "三思而後行", "B": "先斬後奏", "C": "先說再做", "D": "重在力行，而非空言"}, "ans": "D"}, {"id": 159, "cat": "《論語》", "q": "子曰：「由！誨女知之乎！知之為知之，不知為不知，是知也。」下列敘述，何者正確？", "opts": {"A": "孔子強調「真知」的道理", "B": "「知之為知之」意指人有生而知之者", "C": "「不知為不知」意謂強不知以為知，也是真知", "D": "由，就是子游"}, "ans": "A"}, {"id": 160, "cat": "《論語》", "q": "「舉直錯諸枉」的為政方法，與下列哪一句相近？", "opts": {"A": "見賢思齊，見不賢則內自省", "B": "親小人，遠賢臣", "C": "舉善而教不能", "D": "人君無諫臣則失政"}, "ans": "B"}, {"id": 161, "cat": "《論語》", "q": "關於「人而不仁，如禮何？人而不仁，如樂何」的說明，何者有誤？", "opts": {"A": "「人」指當時的執政者", "B": "「而」是「如果」之意", "C": "意指禮樂制度的根本在仁", "D": "強調只要有仁，禮樂可省去"}, "ans": "D"}, {"id": 162, "cat": "《論語》", "q": "子貢欲去告朔之餼羊。子曰：「賜也！爾愛其羊，我愛其禮。」孔子認為", "opts": {"A": "行禮不可拘泥", "B": "禮的節文要保存", "C": "待人要依禮而行", "D": "犧牲羊有違仁心"}, "ans": "B"}, {"id": 163, "cat": "《論語》", "q": "子曰：「君子無所爭，必也射乎！揖讓而升下，而飲，其爭也君子。」本章在表現君子的", "opts": {"A": "學識淵博", "B": "意志堅定", "C": "體魄雄健", "D": "風度雍容"}, "ans": "D"}, {"id": 164, "cat": "《論語》", "q": "定公問：「君使臣，臣事君，如之何？」孔子對曰：「君使臣以禮，臣事君以忠。」孔子在說明君臣相處應", "opts": {"A": "以禮相待", "B": "遵從儀禮", "C": "各盡其分", "D": "隨機應變"}, "ans": "C"}, {"id": 165, "cat": "《論語》", "q": "下列談禮的章句，何者意旨相近？", "opts": {"A": "「人而不仁如禮何」與「子入大廟，每事問」", "B": "「禮，與其奢也，寧儉」與「爾愛其羊，我愛其禮」", "C": "「君子無所爭，必也射乎」與「郁郁乎文哉，吾從周」", "D": "「喪，與其易也，寧戚」與「臨喪不哀，吾何以觀之哉」"}, "ans": "D"}, {"id": 166, "cat": "《論語》", "q": "下列讀音，何者正確？", "opts": {"A": "「告」朔：ㄍㄨˋ", "B": "「餼」羊：ㄒㄧˋ", "C": "叔梁「紇」：ㄏㄜˊ", "D": "郁郁乎文哉：ㄩˋ"}, "ans": "C"}, {"id": 167, "cat": "《論語》", "q": "「林放問禮之本。子曰：『大哉問！禮，與其奢也，寧儉；喪，與其易也，寧戚。』」由本章可知", "opts": {"A": "禮宜重質不重文", "B": "儉省哀戚是文", "C": "奢侈周備是質", "D": "奢易比儉戚好"}, "ans": "A"}, {"id": 168, "cat": "《論語》", "q": "「君子無所爭，必也射乎！揖讓而升下，而飲，其爭也君子。」意在強調", "opts": {"A": "射箭技藝的重要性", "B": "君子須文武兼修", "C": "君子之爭，不失雍容風度", "D": "君子學養豐富，無所不能"}, "ans": "C"}, {"id": 169, "cat": "《論語》", "q": "子曰：「周監於二代，郁郁乎文哉！吾從周。」下列闡釋，何者正確？", "opts": {"A": "二代指唐堯、虞舜", "B": "孔子讚歎周朝文風鼎盛，文學成就十分可觀", "C": "孔子讚美周朝沿襲二代損益", "D": "孔子主張遵從周朝的禮樂制度，無所損益"}, "ans": "C"}, {"id": 170, "cat": "《論語》", "q": "「子入大廟，每事問。或曰：『孰謂鄹人之子知禮乎？入大廟，每事問。』子聞之，曰：『是禮也。』」此章所呈顯的孔子態度、精神，下列敘述何者無關？", "opts": {"A": "對祭祀大典的誠敬謹慎", "B": "好禮", "C": "好問、好求證", "D": "怡然自得"}, "ans": "D"}, {"id": 171, "cat": "《論語》", "q": "「子貢欲去告朔之餼羊。子曰：『賜也！爾愛其羊，我愛其禮。』」由本章可知", "opts": {"A": "孔子重視古禮的保存", "B": "孔子認為犧牲羊有違仁德", "C": "子貢盛讚告朔舊禮的莊嚴神聖", "D": "孔子以為虛應故事的禮儀形式應當廢去"}, "ans": "A"}, {"id": 172, "cat": "《論語》", "q": "「君使臣以禮，臣事君以忠」說明", "opts": {"A": "君臣治民須盡禮盡忠", "B": "君臣相待要各盡其分", "C": "君臣觀為君尊臣卑的絕對關係", "D": "親賢臣遠小人，則君臣相安"}, "ans": "B"}, {"id": 173, "cat": "《論語》", "q": "「子入大廟，每事問。或曰：『孰謂鄹人之子知禮乎？入大廟，每事問。』」其中「鄹人之子」指", "opts": {"A": "孔子", "B": "子路", "C": "周公", "D": "顏淵"}, "ans": "A"}, {"id": 174, "cat": "《論語》", "q": "「林放問禮之本。子曰：『大哉問！禮，與其奢也，寧儉；喪，與其易也，寧戚。』」可見禮的根本在", "opts": {"A": "減少繁文縟節", "B": "擴大解釋範圍", "C": "實質重於形式", "D": "踐履重於述說"}, "ans": "C"}, {"id": 175, "cat": "《論語》", "q": "「里仁為美，擇不處仁，焉得知」的主旨說明，下列何者正確？", "opts": {"A": "教人慎重選擇環境", "B": "旨同於「德不孤，必有鄰」", "C": "表現仁者不因環境而失其本心", "D": "分辨仁者與智者的差別"}, "ans": "A"}, {"id": 176, "cat": "《論語》", "q": "「士志於道，而恥惡衣惡食者，未足與議也。」本章旨趣與下列何者最不相近？", "opts": {"A": "苟志於仁矣，無惡也", "B": "君子食無求飽，居無求安", "C": "士而懷居，不足以為士矣", "D": "君子懷德，小人懷土"}, "ans": "A"}, {"id": 177, "cat": "《論語》", "q": "「君子之於天下也，無適也，無莫也，義之與比。」意謂君子", "opts": {"A": "無入而不自得", "B": "堅守正義，不阿附盲從", "C": "不論人是非，喜與義人為鄰", "D": "不固執成見，只依從合理正當的做法"}, "ans": "D"}, {"id": 178, "cat": "《論語》", "q": "「放於利而行，多怨。」乃孔子戒人", "opts": {"A": "勿重利招怨", "B": "勿挾怨報復", "C": "勉力行善以利人", "D": "勿與民爭利"}, "ans": "A"}, {"id": 179, "cat": "《孫子兵法》", "q": "亂引軍勝。「亂」係指擾亂「」之軍事步驟。", "opts": {"A": "敵軍", "B": "我軍", "C": "友軍", "D": "以上皆是"}, "ans": "B"}, {"id": 180, "cat": "《孫子兵法》", "q": "由不「虞」之道：", "opts": {"A": "指預料之意", "B": "指掌握得道之意", "C": "指疲勞之意", "D": "戒備"}, "ans": "A"}, {"id": 181, "cat": "《孫子兵法》", "q": "道．天．地．將．法：道是？", "opts": {"A": "主義", "B": "時間", "C": "精神", "D": "理論"}, "ans": "A"}, {"id": 182, "cat": "《孫子兵法》", "q": "以虞待不虞者勝。「虞」係指：", "opts": {"A": "勇氣", "B": "戒備", "C": "安逸", "D": "指掌握得道之意"}, "ans": "B"}, {"id": 183, "cat": "《孫子兵法》", "q": "歸師勿遏。「遏」係指：", "opts": {"A": "窮追", "B": "邀功", "C": "責難", "D": "停止"}, "ans": "A"}, {"id": 184, "cat": "《孫子兵法》", "q": "「鄉間」是指", "opts": {"A": "為敵之間諜", "B": "為我之間諜", "C": "神算", "D": "鄉下"}, "ans": "B"}, {"id": 185, "cat": "《孫子兵法》", "q": "守則不足。意指守勢將導致「」", "opts": {"A": "備多力分", "B": "糧草不足", "C": "士氣低落", "D": "力量不夠"}, "ans": "A"}, {"id": 186, "cat": "《孫子兵法》", "q": "其次「伐兵」係指", "opts": {"A": "運用防禦，戰勝敵人", "B": "運用野戰，戰勝敵人", "C": "運用攻擊，戰勝敵人", "D": "運用戰術，戰勝敵人"}, "ans": "B"}, {"id": 187, "cat": "《孫子兵法》", "q": "當吾廿「鍾」係指", "opts": {"A": "指容量單位", "B": "指重量單位", "C": "指數量之意", "D": "指長度單位"}, "ans": "A"}, {"id": 188, "cat": "《孫子兵法》", "q": "「廟算」係指", "opts": {"A": "集結", "B": "卜卦", "C": "計畫", "D": "神算"}, "ans": "C"}, {"id": 189, "cat": "《孫子兵法》", "q": "貴陽而賤陰中「貴陽」指的是", "opts": {"A": "指地物而言", "B": "指方向而言", "C": "指四季而言", "D": "指物價而言"}, "ans": "B"}, {"id": 190, "cat": "《孫子兵法》", "q": "「險形之地」指的是", "opts": {"A": "一般為最短小之隘路", "B": "一般為敵我各據有利之形勢", "C": "一般為重要隘關口", "D": "指危險的地方"}, "ans": "C"}, {"id": 191, "cat": "《孫子兵法》", "q": "合軍聚眾，交和而舍。「舍」係指：", "opts": {"A": "捨棄", "B": "宿營", "C": "展開", "D": "房舍"}, "ans": "B"}, {"id": 192, "cat": "《孫子兵法》", "q": "「舉一反三」意近", "opts": {"A": "推類引申", "B": "聞一知十", "C": "觸類旁通", "D": "以上皆是"}, "ans": "D"}, {"id": 193, "cat": "《孫子兵法》", "q": "絕水必遠水中「絕水」指的是", "opts": {"A": "即死地之意", "B": "即渡河之意", "C": "即開闊之意", "D": "以上皆是"}, "ans": "B"}, {"id": 194, "cat": "《孫子兵法》", "q": "「卑而驕之」指的是", "opts": {"A": "故做我軍兵力強大使敵人害怕", "B": "故示卑弱，以長敵之驕恣", "C": "故示軟弱將我軍實力藏匿起來", "D": "以上皆是"}, "ans": "B"}, {"id": 195, "cat": "《孫子兵法》", "q": "道．天．地．將．法：「道」指的是", "opts": {"A": "主義", "B": "時間", "C": "精神", "D": "道義"}, "ans": "A"}, {"id": 196, "cat": "《孫子兵法》", "q": "「因而利之」指的是", "opts": {"A": "告訴敵虛假之事以利誘之", "B": "可以戰勝敵人就殲滅他", "C": "收買而利用之", "D": "因此對己方有利"}, "ans": "C"}, {"id": 197, "cat": "《孫子兵法》", "q": "兵者，國之大事。。「兵」係指：", "opts": {"A": "兵士", "B": "兵法", "C": "戰爭", "D": "兵器"}, "ans": "C"}, {"id": 198, "cat": "《孫子兵法》", "q": "煙火必「素具」指的是", "opts": {"A": "指工具之意", "B": "指眾多之意", "C": "平時預為準備", "D": "兵器"}, "ans": "C"}, {"id": 199, "cat": "《孫子兵法》", "q": "「戰道」必勝指的是", "opts": {"A": "瞭解作戰方法", "B": "指戰場之狀況", "C": "瞭解作戰地形", "D": "戰勝的方法"}, "ans": "B"}, {"id": 200, "cat": "《孫子兵法》", "q": "孫子兵法中「廣狹」指的是", "opts": {"A": "地形開闊", "B": "戰場地形", "C": "地形險要", "D": "觀念"}, "ans": "B"}];
+const STORAGE_KEY = 'nco_zh_quiz_v2';
+const THEME_KEY = 'nco_zh_theme_v2';
 
-// ==================== 狀態管理與儲存常數 ====================
-const STORAGE_KEYS = {
-  HISTORY: 'chinese_lit_quiz_history_v1',
-  STATS: 'chinese_lit_quiz_qstats_v1',
-  THEME: 'chinese_lit_quiz_theme_v1'
-};
-
-let appState = {
-  currentTab: 'setup',
-  quizActive: false,
-  quizSubmitted: false,
-  filterWrongOnly: false,
-  currentQuestions: [],
-  userAnswers: {},
-  quizMeta: null,
-  history: [],
-  qStats: {}
-};
-
-let pendingConfirmAction = null;
-
-// ==================== 初始化 ====================
-window.addEventListener('DOMContentLoaded', () => {
-  loadTheme();
-  loadStorageData();
-  updateDashboardStats();
-  renderHistoryView();
-  renderBankList();
+// Theme
+function applyTheme(isDark) {
+  document.documentElement.classList.toggle('dark', isDark);
+  document.getElementById('btn-theme').textContent = isDark ? '☀️' : '🌙';
+}
+(function(){
+  const saved = localStorage.getItem(THEME_KEY);
+  applyTheme(saved ? saved === 'dark' : true);
+})();
+document.getElementById('btn-theme').addEventListener('click', () => {
+  const next = !document.documentElement.classList.contains('dark');
+  applyTheme(next);
+  localStorage.setItem(THEME_KEY, next ? 'dark' : 'light');
 });
 
-function loadTheme() {
-  const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME);
-  const isDark = savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  if (isDark) {
-    document.documentElement.classList.add('dark');
-    document.getElementById('icon-sun').classList.remove('hidden');
-    document.getElementById('icon-moon').classList.add('hidden');
-  }
-}
-
-function toggleDarkMode() {
-  const html = document.documentElement;
-  const isDark = html.classList.toggle('dark');
-  localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
-  document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
-  document.getElementById('icon-moon').classList.toggle('hidden', isDark);
-}
-
-function loadStorageData() {
+function loadStats() {
   try {
-    const h = localStorage.getItem(STORAGE_KEYS.HISTORY);
-    const s = localStorage.getItem(STORAGE_KEYS.STATS);
-    appState.history = h ? JSON.parse(h) : [];
-    appState.qStats = s ? JSON.parse(s) : {};
-  } catch (e) {
-    appState.history = [];
-    appState.qStats = {};
-  }
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { seen: {}, wrong: {}, history: [] };
 }
-
-function saveStorageData() {
-  try {
-    localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(appState.history));
-    localStorage.setItem(STORAGE_KEYS.STATS, JSON.stringify(appState.qStats));
-  } catch (e) {
-    showToast('儲存本機紀錄失敗，請檢查瀏覽器空間。', 'error');
-  }
+function saveStats(s) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch (e) {}
 }
-
-// ==================== 提示框與確認視窗 ====================
-function showToast(msg, type = 'info') {
-  const container = document.getElementById('toast-container');
-  const el = document.createElement('div');
-  const colors = {
-    info: 'bg-lit-900 text-white border-lit-700',
-    success: 'bg-emerald-700 text-white border-emerald-500',
-    warning: 'bg-amber-600 text-white border-amber-400',
-    error: 'bg-rose-700 text-white border-rose-500'
-  };
-  el.className = `${colors[type] || colors.info} px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition-all duration-300 transform translate-y-2 opacity-0`;
-  el.textContent = msg;
-  container.appendChild(el);
-  requestAnimationFrame(() => {
-    el.classList.remove('translate-y-2', 'opacity-0');
-  });
-  setTimeout(() => {
-    el.classList.add('opacity-0', 'translate-y-2');
-    setTimeout(() => el.remove(), 300);
-  }, 3200);
+function isKeepBottom(t) {
+  const s = String(t || '').replace(/\s+/g, '');
+  return s.includes('以上皆是') || s.includes('以上皆非') || s.includes('以上皆對') || s.includes('以上皆錯');
 }
-
-function openConfirmModal(title, desc, onConfirm) {
-  document.getElementById('confirm-title').textContent = title;
-  document.getElementById('confirm-desc').textContent = desc;
-  pendingConfirmAction = onConfirm;
-  document.getElementById('confirm-modal').classList.remove('hidden');
-}
-
-function closeConfirmModal() {
-  document.getElementById('confirm-modal').classList.add('hidden');
-  pendingConfirmAction = null;
-}
-
-document.getElementById('confirm-ok-btn').addEventListener('click', () => {
-  if (typeof pendingConfirmAction === 'function') {
-    pendingConfirmAction();
-  }
-  closeConfirmModal();
-});
-
-// ==================== 分頁切換 ====================
-function switchTab(tabName) {
-  if (appState.quizActive && !appState.quizSubmitted && tabName !== 'quiz') {
-    openConfirmModal(
-      '測驗尚在進行中',
-      '您目前的考卷尚未交卷，切換分頁將會放棄本次作答進度。確定要離開嗎？',
-      () => {
-        appState.quizActive = false;
-        document.getElementById('quiz-sticky-bar').classList.add('hidden');
-        executeTabSwitch(tabName);
-      }
-    );
-    return;
-  }
-  executeTabSwitch(tabName);
-}
-
-function executeTabSwitch(tabName) {
-  appState.currentTab = tabName;
-  ['setup', 'quiz', 'history', 'bank'].forEach(t => {
-    document.getElementById(`view-${t}`).classList.add('hidden');
-  });
-  document.getElementById(`view-${tabName}`).classList.remove('hidden');
-
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.classList.remove('bg-amber-500', 'text-slate-950', 'font-bold', 'shadow');
-    btn.classList.add('text-lit-100', 'hover:bg-lit-800');
-  });
-  const activeBtn = document.getElementById(`nav-${tabName}`);
-  if (activeBtn) {
-    activeBtn.classList.remove('text-lit-100', 'hover:bg-lit-800');
-    activeBtn.classList.add('bg-amber-500', 'text-slate-950', 'font-bold', 'shadow');
-  }
-
-  if (tabName === 'setup') updateDashboardStats();
-  if (tabName === 'history') renderHistoryView();
-  if (tabName === 'bank') renderBankList();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-// ==================== 統計面板更新 ====================
-function updateDashboardStats() {
-  const totalBank = QUESTION_BANK.length;
-  const totalTests = appState.history.length;
-  document.getElementById('history-badge').textContent = totalTests;
-  document.getElementById('stat-total-tests-sub').textContent = `累計測驗 ${totalTests} 次`;
-
-  let seenCount = 0;
-  let totalShownSum = 0;
-  let wrongPoolCount = 0;
-
-  QUESTION_BANK.forEach(q => {
-    const st = appState.qStats[q.id];
-    const shown = st ? (st.attempts || 0) : 0;
-    const wrong = st ? (st.wrong || 0) : 0;
-    if (shown > 0) seenCount++;
-    totalShownSum += shown;
-    if (wrong > 0) wrongPoolCount++;
-  });
-
-  const unseenCount = totalBank - seenCount;
-  const coveragePct = Math.round((seenCount / totalBank) * 100);
-  const avgShown = (totalShownSum / totalBank).toFixed(1);
-
-  document.getElementById('stat-coverage-text').innerHTML = `${seenCount} / ${totalBank} <span class="text-xs font-normal text-slate-500">(${coveragePct}%)</span>`;
-  document.getElementById('stat-coverage-bar').style.width = `${coveragePct}%`;
-  document.getElementById('stat-unseen-sub').textContent = unseenCount > 0 ? `尚有 ${unseenCount} 題未曾出現` : '🎉 全題庫 200 題皆已練過！';
-  document.getElementById('stat-avg-shown').innerHTML = `${avgShown} <span class="text-xs font-normal text-slate-500">次</span>`;
-
-  if (totalTests > 0) {
-    const sum = appState.history.reduce((acc, item) => acc + item.score, 0);
-    const avg = Math.round((sum / totalTests) * 10) / 10;
-    document.getElementById('stat-avg-score').innerHTML = `${avg} <span class="text-xs font-normal text-slate-500">分</span>`;
-  } else {
-    document.getElementById('stat-avg-score').innerHTML = `-- <span class="text-xs font-normal text-slate-500">分</span>`;
-  }
-
-  document.getElementById('stat-wrong-pool').innerHTML = `${wrongPoolCount} <span class="text-xs font-normal text-slate-500">題</span>`;
-}
-
-function confirmResetStatsOnly() {
-  openConfirmModal(
-    '重置全題庫練習統計（歸零出題次數與錯題權重）？',
-    '此操作會將所有 200 題的「出現次數」與「錯誤次數」歸零，讓智慧抽題重新從頭統計覆蓋率（不會刪除您的歷史成績單）。確定要重置嗎？',
-    () => {
-      appState.qStats = {};
-      saveStorageData();
-      updateDashboardStats();
-      renderHistoryView();
-      renderBankList();
-      showToast('已重置全題庫出現次數與錯題權重統計！', 'info');
-    }
-  );
-}
-
-// ==================== 題數控制與抽題演算法 ====================
-function setQuestionCount(num) {
-  document.getElementById('custom-count-input').value = num;
-}
-
-function quickStartMode(mode) {
-  document.getElementById('mode-select').value = mode;
-  startQuiz();
-}
-
-function normalizeOptionText(str) {
-  if (!str) return '';
-  return str
-    .toString()
-    .trim()
-    .replace(/[\s\u3000.,，。、；;：:！!？?「」『』（）()【】\[\]"'‘’“”\-—_]/g, '');
-}
-
-function hasDuplicateOptions(qObj) {
-  const texts = ['A', 'B', 'C', 'D'].map(k => normalizeOptionText(qObj.opts[k]));
-  return new Set(texts).size < 4;
-}
-
-function getChapterName(id) {
-  if (id >= 1 && id <= 37) return '《大學》';
-  if (id >= 38 && id <= 84) return '《中庸》';
-  if (id >= 85 && id <= 130) return '《孟子》';
-  if (id >= 131 && id <= 178) return '《論語》';
-  return '《孫子兵法》';
-}
-
-/**
- * 計算單題在「智慧優先抽題」模式下的加權分數
- * 同時考量：1.未曾出現 (shown === 0)  2.出現次數較少  3.歷史錯誤次數與錯誤率
- */
-function computeSmartQuestionWeight(qId, maxShown) {
-  const st = appState.qStats[qId];
-  const shown = st ? (st.attempts || 0) : 0;
-  const wrong = st ? (st.wrong || 0) : 0;
-
-  let weight = 10;
-
-  if (shown === 0) {
-    weight += 35;
-  } else {
-    const rarityBonus = Math.max(0, (maxShown - shown) * 6);
-    weight += rarityBonus;
-  }
-
-  if (wrong > 0 && shown > 0) {
-    const errorRate = wrong / shown;
-    weight += (wrong * 18) + (errorRate * 25);
-  }
-
-  return weight;
-}
-
-function weightedSampleWithoutReplacement(pool, count) {
-  let maxShown = 0;
-  pool.forEach(q => {
-    const shown = appState.qStats[q.id] ? (appState.qStats[q.id].attempts || 0) : 0;
-    if (shown > maxShown) maxShown = shown;
-  });
-
-  const items = pool.map(q => ({
-    q,
-    weight: computeSmartQuestionWeight(q.id, maxShown)
-  }));
-
-  const selected = [];
-  const targetCount = Math.min(count, items.length);
-
-  for (let i = 0; i < targetCount; i++) {
-    const totalWeight = items.reduce((sum, item) => sum + item.weight, 0);
-    let r = Math.random() * totalWeight;
-    let chosenIdx = 0;
-    for (let j = 0; j < items.length; j++) {
-      r -= items[j].weight;
-      if (r <= 0) {
-        chosenIdx = j;
-        break;
-      }
-    }
-    selected.push(items[chosenIdx].q);
-    items.splice(chosenIdx, 1);
-  }
-  return selected;
-}
-
-function shuffleArray(arr) {
-  const copy = [...arr];
-  for (let i = copy.length - 1; i > 0; i--) {
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+    [a[i], a[j]] = [a[j], a[i]];
   }
-  return copy;
+  return a;
 }
 
-function buildExamQuestion(rawQ, enableShuffle, keepAboveBottom) {
-  const originalCorrectText = rawQ.opts[rawQ.ans];
-  const normalizedCorrectText = normalizeOptionText(originalCorrectText);
-
-  let entries = ['A', 'B', 'C', 'D'].map(origKey => ({
-    origKey,
-    text: rawQ.opts[origKey]
-  }));
-
-  if (enableShuffle) {
-    if (keepAboveBottom) {
-      const specialIdx = entries.findIndex(e => /^(以上皆是|以上皆非)$/.test(normalizeOptionText(e.text)));
-      if (specialIdx !== -1) {
-        const specialItem = entries[specialIdx];
-        const others = entries.filter((_, idx) => idx !== specialIdx);
-        entries = [...shuffleArray(others), specialItem];
-      } else {
-        entries = shuffleArray(entries);
-      }
-    } else {
-      entries = shuffleArray(entries);
-    }
-  }
-
-  const displayLetters = ['A', 'B', 'C', 'D'];
-  const displayOpts = {};
-  const validCorrectLetters = [];
-
-  entries.forEach((item, idx) => {
-    const letter = displayLetters[idx];
-    displayOpts[letter] = item.text;
-    if (normalizeOptionText(item.text) === normalizedCorrectText) {
-      validCorrectLetters.push(letter);
-    }
+function switchView(v) {
+  ['home', 'quiz', 'result', 'history', 'bank'].forEach(k => {
+    document.getElementById('view-' + k).classList.toggle('hidden', k !== v);
   });
-
-  const primaryCorrectLetter = validCorrectLetters[0] || 'A';
-
-  return {
-    id: rawQ.id,
-    q: rawQ.q,
-    displayOpts,
-    primaryCorrectLetter,
-    validCorrectLetters,
-    originalCorrectText,
-    hasDuplicateInQuestion: hasDuplicateOptions(rawQ)
-  };
-}
-
-// ==================== 開始測驗 ====================
-function startQuiz(customQuestionIds = null) {
-  const countInput = document.getElementById('custom-count-input');
-  let requestedCount = parseInt(countInput.value, 10);
-
-  if (!customQuestionIds) {
-    if (isNaN(requestedCount) || requestedCount < 1 || requestedCount > 200) {
-      showToast('請輸入 1 到 200 之間的有效抽考題數！', 'error');
-      countInput.focus();
-      return;
-    }
-  }
-
-  const rangeVal = document.getElementById('range-select').value;
-  const modeVal = document.getElementById('mode-select').value;
-  const enableShuffle = document.getElementById('opt-shuffle').checked;
-  const keepAboveBottom = document.getElementById('opt-keep-above-bottom').checked;
-
-  let pool = [...QUESTION_BANK];
-  let rangeLabel = '全部 1-200 題';
-  let modeLabel = '';
-
-  if (customQuestionIds && Array.isArray(customQuestionIds) && customQuestionIds.length > 0) {
-    pool = QUESTION_BANK.filter(q => customQuestionIds.includes(q.id));
-    requestedCount = pool.length;
-    rangeLabel = '指定錯題重考';
-    modeLabel = '錯題針對性重測';
-  } else {
-    if (rangeVal === 'daxue') {
-      pool = pool.filter(q => q.id >= 1 && q.id <= 37);
-      rangeLabel = '《大學》1-37 題';
-    } else if (rangeVal === 'zhongyong') {
-      pool = pool.filter(q => q.id >= 38 && q.id <= 84);
-      rangeLabel = '《中庸》38-84 題';
-    } else if (rangeVal === 'mengzi') {
-      pool = pool.filter(q => q.id >= 85 && q.id <= 130);
-      rangeLabel = '《孟子》85-130 題';
-    } else if (rangeVal === 'lunyu') {
-      pool = pool.filter(q => q.id >= 131 && q.id <= 178);
-      rangeLabel = '《論語》131-178 題';
-    } else if (rangeVal === 'sunzi') {
-      pool = pool.filter(q => q.id >= 179 && q.id <= 200);
-      rangeLabel = '《孫子兵法》179-200 題';
-    }
-
-    if (modeVal === 'wrong_only') {
-      pool = pool.filter(q => appState.qStats[q.id] && appState.qStats[q.id].wrong > 0);
-      if (pool.length === 0) {
-        showToast('目前範圍內尚無答錯紀錄，請先使用「智慧優先抽題」測驗！', 'warning');
-        return;
-      }
-      modeLabel = '純錯題本複習';
-    } else if (modeVal === 'unseen_only') {
-      pool = pool.filter(q => !appState.qStats[q.id] || (appState.qStats[q.id].attempts || 0) === 0);
-      if (pool.length === 0) {
-        showToast('恭喜！此範圍內的題目您全部都已經練習過了！', 'success');
-        return;
-      }
-      modeLabel = '僅抽未曾出現題目';
-    } else if (modeVal === 'smart') {
-      modeLabel = '智慧優先抽題（未練・少出・錯題）';
-    } else if (modeVal === 'random') {
-      modeLabel = '完全均等隨機抽題';
-    } else if (modeVal === 'sequential') {
-      modeLabel = '依題號順序練習';
-    }
-
-    if (requestedCount > pool.length) {
-      requestedCount = pool.length;
-      showToast(`符合該條件的題目共 ${pool.length} 題，已自動調整為全數出題。`, 'info');
-    }
-
-    if (modeVal === 'smart') {
-      pool = weightedSampleWithoutReplacement(pool, requestedCount);
-    } else if (modeVal === 'random' || modeVal === 'wrong_only' || modeVal === 'unseen_only') {
-      pool = shuffleArray(pool).slice(0, requestedCount);
-    } else if (modeVal === 'sequential') {
-      pool = pool.slice(0, requestedCount);
-    }
-  }
-
-  appState.currentQuestions = pool.map(q => buildExamQuestion(q, enableShuffle, keepAboveBottom));
-  appState.userAnswers = {};
-  appState.quizActive = true;
-  appState.quizSubmitted = false;
-  appState.filterWrongOnly = false;
-  appState.quizMeta = {
-    modeLabel,
-    rangeLabel,
-    total: appState.currentQuestions.length
-  };
-
-  ['setup', 'history', 'bank'].forEach(t => document.getElementById(`view-${t}`).classList.add('hidden'));
-  document.getElementById('view-quiz').classList.remove('hidden');
-  document.getElementById('result-banner').classList.add('hidden');
-  document.getElementById('quiz-submit-footer').classList.remove('hidden');
-  document.getElementById('quiz-sticky-bar').classList.remove('hidden');
-
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.classList.remove('bg-amber-500', 'text-slate-950', 'font-bold', 'shadow');
-    btn.classList.add('text-lit-100', 'hover:bg-lit-800');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === v);
   });
-
-  renderQuizQuestions();
-  updateQuizProgress();
+  if (v === 'home') renderStats();
+  if (v === 'history') renderHistory();
+  if (v === 'bank') renderBank();
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  showToast(`已為您產生 ${appState.currentQuestions.length} 題國文測驗卷，請開始作答！`, 'success');
 }
 
-// ==================== 渲染整卷題目 ====================
-function renderQuizQuestions() {
-  const container = document.getElementById('quiz-questions-container');
-  container.innerHTML = '';
+function renderStats() {
+  const st = loadStats();
+  const total = BANK.length;
+  const seenKeys = Object.keys(st.seen).filter(k => st.seen[k] > 0);
+  const seenCnt = seenKeys.length;
+  const cov = total ? Math.round((seenCnt / total) * 100) : 0;
+  const totalSeenSum = Object.values(st.seen).reduce((a, b) => a + b, 0);
+  const avgSeen = (totalSeenSum / total).toFixed(1);
+  const wrongCnt = Object.keys(st.wrong).filter(k => st.wrong[k] > 0).length;
+  const avgScore = st.history.length
+    ? Math.round(st.history.reduce((a, h) => a + h.score, 0) / st.history.length)
+    : '--';
 
-  appState.currentQuestions.forEach((item, idx) => {
-    const qStat = appState.qStats[item.id];
-    const shownCount = qStat ? (qStat.attempts || 0) : 0;
-    const wrongCount = qStat ? (qStat.wrong || 0) : 0;
-
-    const card = document.createElement('div');
-    card.id = `exam-q-card-${idx}`;
-    card.className = 'bg-white dark:bg-slate-900 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 p-5 transition-all';
-
-    let badgesHtml = `<span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-lit-100 text-lit-800 dark:bg-lit-800 dark:text-amber-300">第 ${idx + 1} 題（原題庫 #${item.id} · ${getChapterName(item.id)}）</span>`;
-    if (shownCount === 0) {
-      badgesHtml += `<span class="px-2 py-0.5 rounded-lg text-xs font-medium bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300">🆕 未曾出現新題</span>`;
-    } else {
-      badgesHtml += `<span class="px-2 py-0.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">已出現 ${shownCount} 次</span>`;
-    }
-    if (wrongCount > 0) {
-      badgesHtml += `<span class="px-2 py-0.5 rounded-lg text-xs font-medium bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">歷史曾錯 ${wrongCount} 次</span>`;
-    }
-
-    let optionsHtml = '';
-    ['A', 'B', 'C', 'D'].forEach(letter => {
-      optionsHtml += `
-        <button
-          type="button"
-          id="opt-btn-${idx}-${letter}"
-          onclick="selectOption(${idx}, '${letter}')"
-          class="w-full text-left p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-lit-600 dark:hover:border-amber-400 bg-slate-50/70 dark:bg-slate-800/50 transition flex items-start gap-3 group"
-        >
-          <span id="opt-badge-${idx}-${letter}" class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 flex items-center justify-center text-sm font-bold shrink-0 group-hover:bg-lit-800 group-hover:text-white transition">
-            ${letter}
-          </span>
-          <span class="text-sm sm:text-base leading-relaxed pt-0.5">${escapeHtml(item.displayOpts[letter])}</span>
-        </button>
-      `;
-    });
-
-    card.innerHTML = `
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div class="flex flex-wrap items-center gap-2">${badgesHtml}</div>
-        <span id="q-status-tag-${idx}" class="text-xs font-medium text-slate-400">尚未作答</span>
-      </div>
-      <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed mb-4">
-        ${escapeHtml(item.q)}
-      </h3>
-      <div class="grid grid-cols-1 gap-2.5">
-        ${optionsHtml}
-      </div>
-      <div id="q-feedback-${idx}" class="hidden mt-4 p-3.5 rounded-xl text-sm"></div>
-    `;
-
-    container.appendChild(card);
-  });
+  document.getElementById('st-seen').textContent = seenCnt;
+  document.getElementById('st-cov').textContent = `(${cov}%)`;
+  document.getElementById('st-cov-bar').style.width = cov + '%';
+  document.getElementById('st-unseen-txt').textContent = `尚有 ${total - seenCnt} 題未曾出現`;
+  document.getElementById('st-avg-seen').textContent = avgSeen;
+  document.getElementById('st-total-runs').textContent = `累計測驗 ${st.history.length} 次`;
+  document.getElementById('st-avg-score').textContent = avgScore;
+  document.getElementById('st-wrong-cnt').textContent = wrongCnt;
+  document.getElementById('nav-hist-badge').textContent = st.history.length;
 }
 
-function selectOption(qIdx, letter) {
-  if (appState.quizSubmitted) return;
+// Quiz state
+let quizItems = [];
+let quizIdx = 0;
+let quizInstant = true;
 
-  appState.userAnswers[qIdx] = letter;
-
-  ['A', 'B', 'C', 'D'].forEach(l => {
-    const btn = document.getElementById(`opt-btn-${qIdx}-${l}`);
-    const badge = document.getElementById(`opt-badge-${qIdx}-${l}`);
-    if (l === letter) {
-      btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-lit-700 dark:border-amber-400 bg-lit-50 dark:bg-amber-500/10 transition flex items-start gap-3';
-      badge.className = 'w-7 h-7 rounded-lg bg-lit-800 dark:bg-amber-400 text-white dark:text-slate-950 flex items-center justify-center text-sm font-bold shrink-0';
-    } else {
-      btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 hover:border-lit-600 dark:hover:border-amber-400 bg-slate-50/70 dark:bg-slate-800/50 transition flex items-start gap-3 group';
-      badge.className = 'w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 flex items-center justify-center text-sm font-bold shrink-0 group-hover:bg-lit-800 group-hover:text-white transition';
-    }
-  });
-
-  const statusTag = document.getElementById(`q-status-tag-${qIdx}`);
-  statusTag.textContent = `已選 (${letter})`;
-  statusTag.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400';
-
-  updateQuizProgress();
+function getRangePool() {
+  const rv = document.getElementById('cfg-range').value;
+  if (rv === 'all') return BANK.slice();
+  const [s, e] = rv.split('-').map(Number);
+  return BANK.filter(q => q.id >= s && q.id <= e);
 }
 
-function updateQuizProgress() {
-  const total = appState.currentQuestions.length;
-  const answered = Object.keys(appState.userAnswers).length;
-  const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
-  document.getElementById('progress-text').textContent = `${answered} / ${total} 題 (${pct}%)`;
-  document.getElementById('progress-bar').style.width = `${pct}%`;
-}
-
-// ==================== 快捷導覽輔助 ====================
-function scrollToFirstUnanswered() {
-  for (let i = 0; i < appState.currentQuestions.length; i++) {
-    if (!appState.userAnswers[i]) {
-      const el = document.getElementById(`exam-q-card-${i}`);
-      if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 120;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-        showToast(`已跳至第 ${i + 1} 題（未作答）`, 'info');
-      }
-      return;
-    }
+function buildOpts(q, doShuffle, keepBottom) {
+  const keys = ['A', 'B', 'C', 'D'];
+  const items = keys.map(k => ({ orig: k, text: String(q.opts[k] || '') }));
+  if (!doShuffle) return items.map((it, i) => ({ ...it, label: keys[i] }));
+  if (keepBottom) {
+    const norm = items.filter(it => !isKeepBottom(it.text));
+    const bot = items.filter(it => isKeepBottom(it.text));
+    return shuffle(norm).concat(bot).map((it, i) => ({ ...it, label: keys[i] }));
   }
-  showToast('太棒了！全部題目皆已作答完畢，可拉至最下方交卷。', 'success');
+  return shuffle(items).map((it, i) => ({ ...it, label: keys[i] }));
 }
 
-function openQuestionJumpModal() {
-  const grid = document.getElementById('jump-grid');
-  grid.innerHTML = '';
-  appState.currentQuestions.forEach((_, idx) => {
-    const isAnswered = !!appState.userAnswers[idx];
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = idx + 1;
-    btn.className = isAnswered
-      ? 'py-2 rounded-lg bg-emerald-500 text-white font-bold text-xs shadow-sm'
-      : 'py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 font-medium text-xs';
-    btn.onclick = () => {
-      closeJumpModal();
-      const el = document.getElementById(`exam-q-card-${idx}`);
-      if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 120;
-        window.scrollTo({ top: y, behavior: 'smooth' });
-      }
-    };
-    grid.appendChild(btn);
-  });
-  document.getElementById('jump-modal').classList.remove('hidden');
-}
+function startQuiz(overrideMode, specificIds) {
+  const st = loadStats();
+  const count = Math.max(1, Math.min(200, Number(document.getElementById('cfg-count').value) || 25));
+  const mode = overrideMode || document.getElementById('cfg-mode').value;
+  const doShuffle = document.getElementById('opt-shuffle').checked;
+  const keepBottom = document.getElementById('opt-keep-bottom').checked;
+  quizInstant = document.getElementById('opt-instant').checked;
 
-function closeJumpModal() {
-  document.getElementById('jump-modal').classList.add('hidden');
-}
+  let pool = specificIds ? BANK.filter(q => specificIds.includes(q.id)) : getRangePool();
+  if (mode === 'unseen' && !specificIds) {
+    pool = pool.filter(q => !(st.seen[q.id] > 0));
+    if (!pool.length) { alert('此範圍內的題目已全部練習過！'); return; }
+  } else if (mode === 'wrong' && !specificIds) {
+    pool = pool.filter(q => (st.wrong[q.id] || 0) > 0);
+    if (!pool.length) { alert('目前尚無錯題紀錄！'); return; }
+  }
 
-function confirmAbortQuiz() {
-  openConfirmModal(
-    '確定要放棄本次測驗？',
-    '放棄後本次作答將不會計入成績與測驗紀錄中。',
-    () => {
-      appState.quizActive = false;
-      appState.quizSubmitted = false;
-      document.getElementById('quiz-sticky-bar').classList.add('hidden');
-      executeTabSwitch('setup');
-    }
-  );
-}
-
-// ==================== 交卷批改與智能判對 ====================
-function submitQuiz() {
-  const total = appState.currentQuestions.length;
-  const answeredCount = Object.keys(appState.userAnswers).length;
-
-  if (answeredCount < total) {
-    openConfirmModal(
-      '尚有題目未作答',
-      `您目前還有 ${total - answeredCount} 題尚未作答（未作答將以答錯計算），確定要直接送出考卷嗎？`,
-      () => finalizeGrading()
-    );
+  let picked = [];
+  if (specificIds) {
+    picked = shuffle(pool);
+  } else if (mode === 'seq') {
+    picked = pool.slice(0, count);
+  } else if (mode === 'random' || mode === 'unseen' || mode === 'wrong') {
+    picked = shuffle(pool).slice(0, count);
   } else {
-    finalizeGrading();
+    // smart triple-weighted
+    const scored = pool.map(q => {
+      const s = st.seen[q.id] || 0;
+      const w = st.wrong[q.id] || 0;
+      const score = (s === 0 ? 12 : 0) + Math.max(0, 6 - s) * 1.5 + w * 4.5 + Math.random() * 2.5;
+      return { q, score };
+    }).sort((a, b) => b.score - a.score);
+    picked = scored.slice(0, Math.min(count, scored.length)).map(x => x.q);
   }
+
+  quizItems = picked.map(q => ({
+    q,
+    correctText: String(q.opts[q.ans] || '').trim(),
+    opts: buildOpts(q, doShuffle, keepBottom),
+    chosen: null,
+    isCorrect: null
+  }));
+  quizIdx = 0;
+  switchView('quiz');
+  renderQuiz();
 }
 
-function finalizeGrading() {
-  appState.quizSubmitted = true;
-  appState.quizActive = false;
-  document.getElementById('quiz-sticky-bar').classList.add('hidden');
-  document.getElementById('quiz-submit-footer').classList.add('hidden');
+function renderQuiz() {
+  const st = loadStats();
+  const it = quizItems[quizIdx];
+  const total = quizItems.length;
+  document.getElementById('q-progress').textContent = `第 ${quizIdx + 1} / ${total} 題`;
+  document.getElementById('q-cat').textContent = it.q.cat;
+  document.getElementById('q-bar').style.width = `${((quizIdx + 1) / total) * 100}%`;
 
-  let correctCount = 0;
-  const wrongListForRecord = [];
+  const sN = st.seen[it.q.id] || 0;
+  const wN = st.wrong[it.q.id] || 0;
+  document.getElementById('q-meta').innerHTML = `
+    <span class="badge">題號 #${it.q.id}</span>
+    <span class="badge">已練 ${sN} 次</span>
+    ${wN > 0 ? `<span class="badge badge-red">曾錯 ${wN} 次</span>` : ''}
+  `;
+  document.getElementById('q-text').textContent = it.q.q;
 
-  appState.currentQuestions.forEach((item, idx) => {
-    const userChoice = appState.userAnswers[idx] || null;
-    const isCorrect = userChoice !== null && item.validCorrectLetters.includes(userChoice);
-
-    if (!appState.qStats[item.id]) {
-      appState.qStats[item.id] = { attempts: 0, wrong: 0 };
+  const optsEl = document.getElementById('q-opts');
+  const answered = it.chosen !== null;
+  optsEl.innerHTML = it.opts.map(o => {
+    let cls = 'opt-btn';
+    if (answered && quizInstant) {
+      if (o.text.trim() === it.correctText) cls += ' correct';
+      else if (o.label === it.chosen) cls += ' wrong';
+    } else if (o.label === it.chosen) {
+      cls += ' selected';
     }
-    appState.qStats[item.id].attempts += 1;
-    if (!isCorrect) {
-      appState.qStats[item.id].wrong += 1;
-    }
+    return `<button class="${cls}" data-label="${o.label}" ${(answered && quizInstant) ? 'disabled' : ''}>
+      <span class="opt-key">${o.label}</span><span>${o.text}</span>
+    </button>`;
+  }).join('');
 
-    const card = document.getElementById(`exam-q-card-${idx}`);
-    const statusTag = document.getElementById(`q-status-tag-${idx}`);
-    const feedback = document.getElementById(`q-feedback-${idx}`);
-
-    ['A', 'B', 'C', 'D'].forEach(letter => {
-      const btn = document.getElementById(`opt-btn-${idx}-${letter}`);
-      const badge = document.getElementById(`opt-badge-${idx}-${letter}`);
-      btn.disabled = true;
-
-      const isThisOptCorrect = item.validCorrectLetters.includes(letter);
-      const isThisOptChosen = userChoice === letter;
-
-      if (isThisOptCorrect) {
-        btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/40 flex items-start gap-3';
-        badge.className = 'w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-sm font-bold shrink-0';
-      } else if (isThisOptChosen && !isThisOptCorrect) {
-        btn.className = 'w-full text-left p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/40 flex items-start gap-3';
-        badge.className = 'w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center text-sm font-bold shrink-0';
-      } else {
-        btn.className = 'w-full text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 opacity-60 flex items-start gap-3';
-      }
+  optsEl.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const label = btn.dataset.label;
+      const obj = it.opts.find(x => x.label === label);
+      it.chosen = label;
+      it.isCorrect = obj.text.trim() === it.correctText;
+      renderQuiz();
     });
-
-    if (isCorrect) {
-      correctCount++;
-      card.dataset.correct = 'true';
-      card.classList.add('border-emerald-300', 'dark:border-emerald-800');
-      statusTag.textContent = '⭕ 答對';
-      statusTag.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400';
-
-      if (item.validCorrectLetters.length > 1) {
-        feedback.classList.remove('hidden');
-        feedback.className = 'mt-4 p-3 rounded-xl text-xs sm:text-sm bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
-        feedback.innerHTML = `✨ <strong>同義/重複選項智能判別答對：</strong>本題選項 (${item.validCorrectLetters.join('、')}) 內容皆為「${escapeHtml(item.originalCorrectText)}」，系統已自動判定您答對！`;
-      }
-    } else {
-      card.dataset.correct = 'false';
-      card.classList.add('border-rose-400', 'dark:border-rose-700');
-      statusTag.textContent = userChoice ? `❌ 答錯（您選 ${userChoice}）` : '❌ 未作答';
-      statusTag.className = 'text-xs font-bold text-rose-600 dark:text-rose-400';
-
-      const userChoiceText = userChoice ? `(${userChoice}) ${item.displayOpts[userChoice]}` : '未作答';
-      const correctDisplayStr = item.validCorrectLetters.map(l => `(${l}) ${item.displayOpts[l]}`).join(' 或 ');
-
-      feedback.classList.remove('hidden');
-      feedback.className = 'mt-4 p-3.5 rounded-xl text-xs sm:text-sm bg-rose-50 dark:bg-rose-950/40 text-rose-900 dark:text-rose-200 border border-rose-200 dark:border-rose-800 space-y-1';
-      feedback.innerHTML = `
-        <p><strong>您的作答：</strong>${escapeHtml(userChoiceText)}</p>
-        <p class="text-emerald-700 dark:text-emerald-400"><strong>正確答案：</strong>${escapeHtml(correctDisplayStr)}</p>
-      `;
-
-      wrongListForRecord.push({
-        id: item.id,
-        q: item.q,
-        userAnswer: userChoiceText,
-        correctAnswer: `(${item.primaryCorrectLetter}) ${item.originalCorrectText}`
-      });
-    }
   });
 
-  const total = appState.currentQuestions.length;
-  const score = Math.round((correctCount / total) * 100 * 10) / 10;
+  const fb = document.getElementById('q-feedback');
+  if (answered && quizInstant) {
+    fb.classList.remove('hidden');
+    fb.style.color = it.isCorrect ? 'var(--green)' : 'var(--danger)';
+    fb.textContent = it.isCorrect ? '✅ 答對了！' : `❌ 答錯了！正確答案：${it.correctText}`;
+  } else {
+    fb.classList.add('hidden');
+  }
 
-  const now = new Date();
-  const timeStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+  document.getElementById('btn-prev').disabled = quizIdx === 0;
+  const isLast = quizIdx === total - 1;
+  document.getElementById('btn-next').classList.toggle('hidden', isLast);
+  document.getElementById('btn-submit').classList.toggle('hidden', !isLast);
+}
 
-  const record = {
-    recordId: Date.now(),
-    timestamp: timeStr,
-    mode: appState.quizMeta.modeLabel,
-    range: appState.quizMeta.rangeLabel,
-    total,
-    correct: correctCount,
-    wrongCount: wrongListForRecord.length,
+function submitQuiz() {
+  const st = loadStats();
+  let ok = 0;
+  const wrongIds = [];
+  quizItems.forEach(it => {
+    st.seen[it.q.id] = (st.seen[it.q.id] || 0) + 1;
+    if (it.isCorrect) ok++;
+    else {
+      st.wrong[it.q.id] = (st.wrong[it.q.id] || 0) + 1;
+      wrongIds.push(it.q.id);
+    }
+  });
+  const score = Math.round((ok / quizItems.length) * 100);
+  st.history.unshift({
+    date: new Date().toLocaleString('zh-TW'),
+    total: quizItems.length,
+    ok,
     score,
-    wrongQuestions: wrongListForRecord
-  };
+    wrongIds
+  });
+  if (st.history.length > 50) st.history.length = 50;
+  saveStats(st);
 
-  appState.history.unshift(record);
-  saveStorageData();
-  updateDashboardStats();
+  document.getElementById('res-sub').textContent = `本次測驗共 ${quizItems.length} 題`;
+  document.getElementById('res-score').textContent = `${score} 分`;
+  document.getElementById('res-detail').textContent = `答對 ${ok} 題 ／ 答錯 ${wrongIds.length} 題`;
 
-  document.getElementById('res-score').textContent = score;
-  document.getElementById('res-meta').textContent = `測驗時間：${timeStr} ｜ 模式：${record.mode}（${record.range}）｜ 答對 ${correctCount} / ${total} 題`;
+  const wList = quizItems.filter(it => !it.isCorrect);
+  document.getElementById('res-wrong-list').innerHTML = !wList.length
+    ? `<div style="text-align:center; padding:20px; color:var(--green); font-weight:700;">🎉 全部答對，太強了！</div>`
+    : wList.map(it => `<div class="bank-item">
+        <div><span class="badge">#${it.q.id}</span> <span class="badge badge-amber">${it.q.cat}</span> <strong style="margin-left:4px;">${it.q.q}</strong></div>
+        <div class="ans-line">正確答案：${it.correctText}</div>
+      </div>`).join('');
 
   const retryBtn = document.getElementById('btn-retry-wrong');
-  const wrongSummaryBox = document.getElementById('res-wrong-summary');
-  const wrongTagsContainer = document.getElementById('res-wrong-tags');
-
-  if (wrongListForRecord.length > 0) {
-    retryBtn.classList.remove('hidden');
-    wrongSummaryBox.classList.remove('hidden');
-    wrongTagsContainer.innerHTML = '';
-
-    appState.currentQuestions.forEach((item, idx) => {
-      const card = document.getElementById(`exam-q-card-${idx}`);
-      if (card.dataset.correct === 'false') {
-        const tagBtn = document.createElement('button');
-        tagBtn.type = 'button';
-        tagBtn.className = 'px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition';
-        tagBtn.textContent = `第 ${idx + 1} 題 (#${item.id})`;
-        tagBtn.onclick = () => {
-          const y = card.getBoundingClientRect().top + window.scrollY - 90;
-          window.scrollTo({ top: y, behavior: 'smooth' });
-        };
-        wrongTagsContainer.appendChild(tagBtn);
-      }
-    });
-  } else {
-    retryBtn.classList.add('hidden');
-    wrongSummaryBox.classList.add('hidden');
-  }
-
-  document.getElementById('result-banner').classList.remove('hidden');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-  showToast(`批改完成！您的得分為 ${score} 分，紀錄已自動保存。`, 'success');
+  retryBtn.classList.toggle('hidden', wrongIds.length === 0);
+  retryBtn.onclick = () => startQuiz(null, wrongIds);
+  switchView('result');
 }
 
-function toggleFilterWrongOnly() {
-  appState.filterWrongOnly = !appState.filterWrongOnly;
-  const btn = document.getElementById('btn-filter-wrong');
-  btn.textContent = appState.filterWrongOnly ? '顯示全部題目' : '僅看本次錯題';
+function renderHistory() {
+  const st = loadStats();
+  const top = Object.entries(st.wrong).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]).slice(0, 30);
+  document.getElementById('top-wrong-list').innerHTML = !top.length
+    ? `<div style="text-align:center; padding:20px; color:var(--muted);">目前尚無錯題紀錄。</div>`
+    : top.map(([id, c]) => {
+        const q = BANK.find(x => String(x.id) === String(id));
+        if (!q) return '';
+        return `<div class="bank-item">
+          <span class="badge badge-red">錯 ${c} 次</span> <span class="badge">#${q.id}</span> <span class="badge badge-amber">${q.cat}</span>
+          <div style="font-weight:700; margin-top:6px;">${q.q}</div>
+          <div class="ans-line">答案：${q.ans}（${q.opts[q.ans]}）</div>
+        </div>`;
+      }).join('');
 
-  appState.currentQuestions.forEach((_, idx) => {
-    const card = document.getElementById(`exam-q-card-${idx}`);
-    if (appState.filterWrongOnly && card.dataset.correct === 'true') {
-      card.classList.add('hidden');
-    } else {
-      card.classList.remove('hidden');
+  document.getElementById('hist-table-wrap').innerHTML = !st.history.length
+    ? `<div style="text-align:center; padding:20px; color:var(--muted);">目前尚無測驗紀錄。</div>`
+    : `<table><thead><tr><th>時間</th><th>題數</th><th>答對</th><th>分數</th></tr></thead><tbody>
+      ${st.history.map(h => `<tr><td>${h.date}</td><td>${h.total}</td><td>${h.ok}</td><td><strong>${h.score}</strong></td></tr>`).join('')}
+      </tbody></table>`;
+}
+
+function renderBank() {
+  const st = loadStats();
+  const kw = document.getElementById('bank-search').value.trim().toLowerCase();
+  const cat = document.getElementById('bank-cat').value;
+  const fil = document.getElementById('bank-filter').value;
+  const hide = document.getElementById('bank-hide-ans').checked;
+
+  const list = BANK.filter(q => {
+    if (cat !== 'all' && q.cat !== cat) return false;
+    if (fil === 'unseen' && (st.seen[q.id] || 0) > 0) return false;
+    if (fil === 'wrong' && !(st.wrong[q.id] > 0)) return false;
+    if (kw) {
+      const blob = (q.q + ' ' + Object.values(q.opts).join(' ')).toLowerCase();
+      if (!blob.includes(kw)) return false;
     }
+    return true;
   });
-}
-
-function retryCurrentWrong() {
-  const wrongIds = [];
-  appState.currentQuestions.forEach((item, idx) => {
-    const card = document.getElementById(`exam-q-card-${idx}`);
-    if (card && card.dataset.correct === 'false') {
-      wrongIds.push(item.id);
-    }
-  });
-  if (wrongIds.length === 0) {
-    showToast('本次測驗全對，沒有錯題需要重考！', 'info');
-    return;
-  }
-  startQuiz(wrongIds);
-}
-
-// ==================== 測驗紀錄與錯題排行榜渲染 ====================
-function renderHistoryView() {
-  const listEl = document.getElementById('history-list');
-  const freqEl = document.getElementById('frequent-wrong-list');
-
-  if (appState.history.length === 0) {
-    listEl.innerHTML = `<div class="text-center py-10 text-slate-400 text-sm">目前尚無任何測驗紀錄，快去「測驗設定」開始第一場練習吧！</div>`;
-  } else {
-    listEl.innerHTML = '';
-    appState.history.forEach((rec, index) => {
-      const scoreColor = rec.score >= 80
-        ? 'text-emerald-600 dark:text-emerald-400'
-        : rec.score >= 60
-          ? 'text-amber-600 dark:text-amber-400'
-          : 'text-rose-600 dark:text-rose-400';
-
-      const card = document.createElement('div');
-      card.className = 'rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/60 dark:bg-slate-800/50 p-4 space-y-3';
-
-      let wrongDetailHtml = '';
-      if (rec.wrongQuestions && rec.wrongQuestions.length > 0) {
-        const rows = rec.wrongQuestions.map(wq => `
-          <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/60 text-xs sm:text-sm space-y-1">
-            <div class="font-bold text-slate-800 dark:text-slate-100">
-              <span class="text-rose-600 dark:text-rose-400">[題號 #${wq.id} · ${getChapterName(wq.id)}]</span> ${escapeHtml(wq.q)}
-            </div>
-            <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs">
-              <span class="text-rose-600 dark:text-rose-400">您的作答：${escapeHtml(wq.userAnswer)}</span>
-              <span class="text-emerald-600 dark:text-emerald-400 font-bold">正確答案：${escapeHtml(wq.correctAnswer)}</span>
-            </div>
-          </div>
-        `).join('');
-
-        wrongDetailHtml = `
-          <div id="hist-detail-${rec.recordId}" class="hidden pt-2 border-t border-slate-200 dark:border-slate-700 space-y-2">
-            <p class="text-xs font-bold text-rose-700 dark:text-rose-300">當次答錯題目明細（共 ${rec.wrongQuestions.length} 題）：</p>
-            ${rows}
-          </div>
-        `;
-      }
-
-      const wrongIdsJson = JSON.stringify((rec.wrongQuestions || []).map(w => w.id));
-
-      card.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="text-xs font-bold px-2 py-0.5 rounded bg-lit-800 text-white">#${appState.history.length - index}</span>
-              <span class="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200">${rec.timestamp}</span>
-            </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-              模式：${escapeHtml(rec.mode)}（${escapeHtml(rec.range)}）｜ 答對 <strong>${rec.correct}</strong> / ${rec.total} 題
-            </p>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="text-right">
-              <span class="text-2xl font-bold ${scoreColor}">${rec.score}</span>
-              <span class="text-xs text-slate-500">分</span>
-            </div>
-            ${rec.wrongCount > 0 ? `
-              <button onclick="toggleHistoryDetail(${rec.recordId})" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-xs font-bold hover:bg-slate-100 transition">
-                查看錯題 (${rec.wrongCount})
-              </button>
-              <button onclick='startQuiz(${wrongIdsJson})' class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">
-                重考錯題
-              </button>
-            ` : `<span class="px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">滿分全對</span>`}
-          </div>
-        </div>
-        ${wrongDetailHtml}
-      `;
-      listEl.appendChild(card);
-    });
-  }
-
-  const sortedWrong = Object.entries(appState.qStats)
-    .filter(([_, st]) => st.wrong > 0)
-    .sort((a, b) => b[1].wrong - a[1].wrong || (b[1].wrong / b[1].attempts) - (a[1].wrong / a[1].attempts));
-
-  if (sortedWrong.length === 0) {
-    freqEl.innerHTML = `<p class="text-sm text-slate-400 py-4 text-center">目前尚無累計錯題紀錄。</p>`;
-  } else {
-    freqEl.innerHTML = '';
-    sortedWrong.slice(0, 30).forEach(([idStr, st]) => {
-      const qObj = QUESTION_BANK.find(q => q.id === Number(idStr));
-      if (!qObj) return;
-      const rate = Math.round((st.wrong / st.attempts) * 100);
-      const row = document.createElement('div');
-      row.className = 'p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
-      row.innerHTML = `
-        <div class="text-xs sm:text-sm">
-          <span class="font-bold text-lit-800 dark:text-amber-400">題號 #${qObj.id}（${getChapterName(qObj.id)}）：</span>
-          <span class="text-slate-800 dark:text-slate-200">${escapeHtml(qObj.q)}</span>
-          <div class="text-xs text-emerald-600 dark:text-emerald-400 mt-1">正解：(${qObj.ans}) ${escapeHtml(qObj.opts[qObj.ans])}</div>
-        </div>
-        <div class="shrink-0 flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-lg bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-bold">
-            錯 ${st.wrong} 次 / 測 ${st.attempts} 次 (${rate}%)
-          </span>
-        </div>
-      `;
-      freqEl.appendChild(row);
-    });
-  }
-}
-
-function toggleHistoryDetail(recordId) {
-  const el = document.getElementById(`hist-detail-${recordId}`);
-  if (el) el.classList.toggle('hidden');
-}
-
-function startAllWrongReview() {
-  const allWrongIds = Object.keys(appState.qStats)
-    .filter(id => appState.qStats[id].wrong > 0)
-    .map(Number);
-  if (allWrongIds.length === 0) {
-    showToast('太厲害了！目前沒有任何歷史錯題。', 'info');
-    return;
-  }
-  startQuiz(allWrongIds);
-}
-
-function confirmClearHistory() {
-  openConfirmModal(
-    '清除所有測驗紀錄與錯題統計？',
-    '此操作將會永久刪除所有歷史測驗成績與錯題加權數據，無法復原。確定要執行嗎？',
-    () => {
-      appState.history = [];
-      appState.qStats = {};
-      saveStorageData();
-      updateDashboardStats();
-      renderHistoryView();
-      showToast('已清除所有測驗紀錄與錯題統計。', 'info');
-    }
-  );
-}
-
-// ==================== 題庫總覽與背誦模式 ====================
-function renderBankList() {
-  const keyword = (document.getElementById('bank-search').value || '').trim().toLowerCase();
-  const filterType = document.getElementById('bank-filter').value;
-  const hideAns = document.getElementById('bank-hide-ans').checked;
-
-  const filtered = QUESTION_BANK.filter(item => {
-    const st = appState.qStats[item.id];
-    const shown = st ? (st.attempts || 0) : 0;
-    const wrong = st ? (st.wrong || 0) : 0;
-
-    if (filterType === 'wrong' && wrong === 0) return false;
-    if (filterType === 'unseen' && shown > 0) return false;
-    if (filterType === 'daxue' && !(item.id >= 1 && item.id <= 37)) return false;
-    if (filterType === 'zhongyong' && !(item.id >= 38 && item.id <= 84)) return false;
-    if (filterType === 'mengzi' && !(item.id >= 85 && item.id <= 130)) return false;
-    if (filterType === 'lunyu' && !(item.id >= 131 && item.id <= 178)) return false;
-    if (filterType === 'sunzi' && !(item.id >= 179 && item.id <= 200)) return false;
-
-    if (!keyword) return true;
-    const allText = `${item.id} ${getChapterName(item.id)} ${item.q} ${item.opts.A} ${item.opts.B} ${item.opts.C} ${item.opts.D}`.toLowerCase();
-    return allText.includes(keyword);
-  });
-
-  document.getElementById('bank-count-info').textContent = `共篩選出 ${filtered.length} 題（總題庫 200 題）`;
-  const listEl = document.getElementById('bank-list');
-  listEl.innerHTML = '';
-
-  filtered.forEach(item => {
-    const isDup = hasDuplicateOptions(item);
-    const st = appState.qStats[item.id];
-    const shown = st ? (st.attempts || 0) : 0;
-    const wrong = st ? (st.wrong || 0) : 0;
-
-    const card = document.createElement('div');
-    card.className = 'p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-2.5';
-
-    const optsHtml = ['A', 'B', 'C', 'D'].map(letter => {
-      const isCorrect = !hideAns && (letter === item.ans || normalizeOptionText(item.opts[letter]) === normalizeOptionText(item.opts[item.ans]));
-      const style = isCorrect
-        ? 'bg-emerald-100/80 dark:bg-emerald-950/60 border-emerald-400 dark:border-emerald-700 text-emerald-900 dark:text-emerald-200 font-bold'
-        : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300';
-      return `<div class="px-3 py-2 rounded-xl border text-xs sm:text-sm ${style}">(${letter}) ${escapeHtml(item.opts[letter])}</div>`;
-    }).join('');
-
-    const statusBadge = shown === 0
-      ? `<span class="px-2 py-0.5 rounded-lg bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300 text-xs font-medium">未練過</span>`
-      : `<span class="px-2 py-0.5 rounded-lg bg-slate-200/70 text-slate-600 dark:bg-slate-700 dark:text-slate-300 text-xs font-medium">出現 ${shown} 次 / 錯 ${wrong} 次</span>`;
-
-    card.innerHTML = `
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-0.5 rounded-lg bg-lit-800 text-white text-xs font-bold">#${item.id} · ${getChapterName(item.id)}</span>
-          ${statusBadge}
-          ${isDup ? `<span class="px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300 text-xs font-medium">含重複選項（系統已啟用智能判對）</span>` : ''}
-        </div>
-        <span class="text-xs font-bold ${hideAns ? 'text-slate-400' : 'text-emerald-600 dark:text-emerald-400'}">
-          ${hideAns ? '答案已隱藏' : `標準答案：(${item.ans})`}
-        </span>
+  document.getElementById('bank-cnt').textContent = `${list.length} 題`;
+  document.getElementById('bank-list').innerHTML = list.map(q => {
+    const wN = st.wrong[q.id] || 0;
+    const optsHtml = ['A','B','C','D'].map(k => `<span style="margin-right:12px;"><strong>${k}.</strong> ${q.opts[k]}</span>`).join('');
+    return `<div class="bank-item">
+      <div style="margin-bottom:4px;">
+        <span class="badge">#${q.id}</span>
+        <span class="badge badge-amber">${q.cat}</span>
+        ${wN > 0 ? `<span class="badge badge-red">錯 ${wN} 次</span>` : ''}
       </div>
-      <p class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-relaxed">${escapeHtml(item.q)}</p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
-    `;
-    listEl.appendChild(card);
-  });
+      <div style="font-weight:700; margin-bottom:6px;">${q.q}</div>
+      <div style="font-size:0.88rem; color:var(--text-sub);">${optsHtml}</div>
+      <div class="ans-line ${hide ? 'ans-blur' : ''}" onclick="this.classList.toggle('revealed')">答案：${q.ans}（${q.opts[q.ans]}）</div>
+    </div>`;
+  }).join('') || `<div style="text-align:center; padding:20px; color:var(--muted);">找不到符合條件的題目。</div>`;
 }
 
-function escapeHtml(str) {
-  if (!str) return '';
-  return str
-    .toString()
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
+// Events
+document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchView(b.dataset.view)));
+document.querySelectorAll('.chip-btn').forEach(c => {
+  c.addEventListener('click', () => {
+    document.querySelectorAll('.chip-btn').forEach(x => x.classList.remove('active'));
+    c.classList.add('active');
+    document.getElementById('cfg-count').value = c.dataset.count;
+  });
+});
+document.getElementById('cfg-count').addEventListener('input', (e) => {
+  const v = e.target.value;
+  document.querySelectorAll('.chip-btn').forEach(x => x.classList.toggle('active', x.dataset.count === v));
+});
+document.getElementById('btn-start').addEventListener('click', () => startQuiz());
+document.getElementById('btn-quick-unseen').addEventListener('click', () => startQuiz('unseen'));
+document.getElementById('btn-quick-wrong').addEventListener('click', () => startQuiz('wrong'));
+document.getElementById('btn-prev').addEventListener('click', () => { if (quizIdx > 0) { quizIdx--; renderQuiz(); } });
+document.getElementById('btn-next').addEventListener('click', () => { if (quizIdx < quizItems.length - 1) { quizIdx++; renderQuiz(); } });
+document.getElementById('btn-submit').addEventListener('click', submitQuiz);
+document.getElementById('btn-exit-quiz').addEventListener('click', () => switchView('home'));
+document.getElementById('btn-res-home').addEventListener('click', () => switchView('home'));
+document.getElementById('bank-search').addEventListener('input', renderBank);
+document.getElementById('bank-cat').addEventListener('change', renderBank);
+document.getElementById('bank-filter').addEventListener('change', renderBank);
+document.getElementById('bank-hide-ans').addEventListener('change', renderBank);
+
+function clearAllStats() {
+  if (confirm('確定要重置所有國文測驗統計、歷史紀錄與錯題本嗎？')) {
+    localStorage.removeItem(STORAGE_KEY);
+    renderStats();
+    renderHistory();
+  }
 }
+document.getElementById('btn-reset-stats').addEventListener('click', clearAllStats);
+document.getElementById('btn-clear-hist').addEventListener('click', clearAllStats);
+
+renderStats();
 </script>
 </body>
 </html>
